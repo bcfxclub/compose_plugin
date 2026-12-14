@@ -5,6 +5,7 @@
  */
 require_once("/usr/local/emhttp/plugins/compose.manager/include/Defines.php");
 require_once("/usr/local/emhttp/plugins/compose.manager/include/Util.php");
+require_once("/usr/local/emhttp/plugins/compose.manager/include/StackUpdateService.php");
 
 $autofile = getAutoUpdateConfigFilePath();
 if (!is_file($autofile)) exit(0);
@@ -96,18 +97,19 @@ foreach ($data as $path => $entry) {
         $composeFile = findComposeFile($path);
         if (!$composeFile) continue;
 
-        // Update last_run timestamp only after compose file is verified
-        $data[$path]['last_run'] = $now;
-        $dataModified = true;
-
         // Resolve project name via StackInfo if possible
         // Use projectName (sanitized lowercase) — not projectFolder or display name —
         // because docker compose requires lowercase alphanumeric project names.
-        $stackInfo = StackInfo::fromComposePath($compose_root, $path);
+        try {
+            $stackInfo = StackInfo::fromComposePath($compose_root, $path);
+        } catch (\Throwable $error) {
+            composeLogger('已推迟计划自动更新：' . $error->getMessage(), ['path' => $path], 'daemon', 'warning', 'autoupdate');
+            continue;
+        }
         if ($stackInfo !== null) {
             if (!$stackInfo->hasResolvedIdentity()) {
                 composeLogger(
-                    "Skipped scheduled auto-update for '{$stackInfo->projectFolder}': compose project identity is unresolved",
+                    "已跳过 '{$stackInfo->projectFolder}' 的计划自动更新：compose 项目标识尚未确定",
                     ['identity' => $stackInfo->identity->toArray()],
                     'daemon',
                     'warning',
@@ -123,39 +125,20 @@ foreach ($data as $path => $entry) {
         // Log the scheduled auto-update trigger
         composeLogger("已触发计划自动更新：{$projectName}（{$schedule}）", null, 'daemon', 'info', 'autoupdate');
 
-        $script = $plugin_root . "scripts/compose_autoupdate.sh";
-        if ($stackInfo !== null) {
-            $args = $stackInfo->buildComposeArgs();
-            $composeFileList = $stackInfo->buildComposeFileList();
-            $envFilePath = $args['envFilePath'] ?? null;
-            $projectDirectory = $args['projectDirectory'];
-            $credentialId = $stackInfo->getCredentialId();
-        } else {
-            $composeFileList = findComposeFile($path);
-            $envFilePath = null;
-            $projectDirectory = $path;
-            $credentialId = null;
+        try {
+            $stackInfo ??= StackInfo::fromProject(dirname(rtrim($path, '/')), basename($path));
+            $cmd = StackUpdateService::automaticUpdateInvocation(
+                $stackInfo,
+                parse_plugin_cfg('compose.manager'),
+                $parallelLimit
+            );
+        } catch (\Throwable $error) {
+            composeLogger('已推迟计划自动更新：' . $error->getMessage(), ['path' => $path], 'daemon', 'warning', 'autoupdate');
+            continue;
         }
-
-        // Allow overriding the shell command via environment for tests; default to sh
-        $shCmd = getenv('COMPOSE_MANAGER_SH') ? getenv('COMPOSE_MANAGER_SH') : 'sh';
-
-        $envPrefix = 'COMPOSE_PARALLEL_LIMIT=' . escapeshellarg((string) $parallelLimit) . ' ';
-        if ($composeFileList !== '') {
-            $envPrefix .= 'COMPOSE_FILE_LIST=' . escapeshellarg($composeFileList) . ' ';
-        }
-        if ($envFilePath !== null && $envFilePath !== '') {
-            $envPrefix .= 'COMPOSE_ENV_FILE=' . escapeshellarg($envFilePath) . ' ';
-        }
-        if ($composeFileList === '' && $projectDirectory !== '') {
-            $envPrefix .= 'COMPOSE_PROJECT_DIR=' . escapeshellarg($projectDirectory) . ' ';
-        }
-        if ($credentialId !== null && $credentialId !== '') {
-            $envPrefix .= 'COMPOSE_CREDENTIAL_ID=' . escapeshellarg($credentialId) . ' ';
-        }
-
-        $cmd = $envPrefix . $shCmd . ' ' . escapeshellarg($script) . " " . escapeshellarg($projectName) . " >/dev/null 2>&1 &";
-        exec($cmd);
+        exec($cmd . " >/dev/null 2>&1 &");
+        $data[$path]['last_run'] = $now;
+        $dataModified = true;
     }
 }
 

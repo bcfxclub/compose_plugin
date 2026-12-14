@@ -110,7 +110,7 @@ final class GitCloneTest extends TestCase
             $clone->create();
             $this->fail('Cloned into an existing folder');
         } catch (RuntimeException $error) {
-            $this->assertStringContainsString('already exists', $error->getMessage());
+            $this->assertStringContainsString('已存在', $error->getMessage());
         }
         $this->assertSame('keep me', file_get_contents($dir . '/precious.txt'));
         $this->assertSame(['.', '..', 'precious.txt'], scandir($dir));
@@ -165,7 +165,7 @@ final class GitCloneTest extends TestCase
             $noComposeFile->create();
             $this->fail('Cloned a branch without the compose file');
         } catch (RuntimeException $error) {
-            $this->assertStringContainsString('does not exist on branch main', $error->getMessage());
+            $this->assertStringContainsString('在分支 main 上不存在', $error->getMessage());
             $this->assertNotInstanceOf(GitCloneFailedException::class, $error);
         }
     }
@@ -285,7 +285,7 @@ final class GitCloneTest extends TestCase
         $clone = $this->createdClone();
         $this->git(['remote', 'set-url', 'origin', $this->mnt . '/user/repos/other.git'], $clone->settings()->cloneDir);
         $this->expectException(GitCloneNotOwnedException::class);
-        $this->expectExceptionMessage('different repository');
+        $this->expectExceptionMessage('不同的仓库');
         $clone->assertOwned();
     }
 
@@ -388,7 +388,7 @@ final class GitCloneTest extends TestCase
         } catch (RuntimeException $error) {
             // git refuses, and the message names the file.
             $this->assertStringContainsString('whoami/config.yml', $error->getMessage());
-            $this->assertStringContainsString('Move them out of the way', $error->getMessage());
+            $this->assertStringContainsString('请先移走这些文件', $error->getMessage());
         }
         $this->assertSame('my local config', file_get_contents($local));
         $this->assertSame($before, $clone->checkedOutCommit());
@@ -448,7 +448,7 @@ final class GitCloneTest extends TestCase
             $this->fail('Overwrote an ignored file');
         } catch (RuntimeException $error) {
             $this->assertStringContainsString('whoami/data/settings.ini', $error->getMessage());
-            $this->assertStringContainsString('Move them out of the way', $error->getMessage());
+            $this->assertStringContainsString('请先移走这些文件', $error->getMessage());
         }
         $this->assertSame('live data written by the container', file_get_contents($data));
         $this->assertSame($before, $clone->checkedOutCommit());
@@ -512,7 +512,7 @@ final class GitCloneTest extends TestCase
         } catch (RuntimeException $error) {
             // git's message for this case lists the folder.
             $this->assertStringContainsString('whoami/logs', $error->getMessage());
-            $this->assertStringContainsString('Move them out of the way', $error->getMessage());
+            $this->assertStringContainsString('请先移走这些文件', $error->getMessage());
         }
         $this->assertSame('ignored log', file_get_contents($log));
         $this->assertSame($before, $clone->checkedOutCommit());

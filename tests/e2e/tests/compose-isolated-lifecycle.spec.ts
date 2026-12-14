@@ -209,7 +209,7 @@ test.describe('Compose Manager isolated lifecycle (GUID stack)', () => {
         { path: projectPath }
       );
 
-      const downTitle = page.locator('.sweet-alert h2').filter({ hasText: 'Compose Down:' });
+      const downTitle = page.locator('.sweet-alert h2').filter({ hasText: 'Compose 停止并移除：' });
       await expect(downTitle).toBeVisible();
       await expect(page.locator('#swal-run-bg-checkbox')).toBeVisible();
 
@@ -335,7 +335,7 @@ test.describe('Compose Manager isolated lifecycle (GUID stack)', () => {
       });
       expect(invalidIcon.response.ok(), invalidIcon.body).toBeTruthy();
       expect(invalidIcon.json?.result, invalidIcon.body).toBe('error');
-      expect(String(invalidIcon.json?.message || '')).toContain('Invalid icon');
+      expect(String(invalidIcon.json?.message || '')).toContain('图标无效');
 
       const invalidWebui = await postForm(page, '/plugins/compose.manager/include/Exec.php', {
         action: 'setStackSettings',
@@ -345,7 +345,7 @@ test.describe('Compose Manager isolated lifecycle (GUID stack)', () => {
       });
       expect(invalidWebui.response.ok(), invalidWebui.body).toBeTruthy();
       expect(invalidWebui.json?.result, invalidWebui.body).toBe('error');
-      expect(String(invalidWebui.json?.message || '')).toContain('Bare [PORT] is not supported');
+      expect(String(invalidWebui.json?.message || '')).toContain('不支持裸 [PORT]');
 
       const afterInvalid = await postForm(page, '/plugins/compose.manager/include/Exec.php', {
         action: 'getStackSettings',
@@ -448,7 +448,7 @@ test.describe('Compose Manager isolated lifecycle (GUID stack)', () => {
       });
       expect(invalidLabelsMode.response.ok(), invalidLabelsMode.body).toBeTruthy();
       expect(invalidLabelsMode.json?.result, invalidLabelsMode.body).toBe('error');
-      expect(String(invalidLabelsMode.json?.message || '')).toContain('Invalid labels view mode');
+      expect(String(invalidLabelsMode.json?.message || '')).toContain('无效的标签视图模式');
 
       const invalidExtraCompose = await postForm(page, '/plugins/compose.manager/include/Exec.php', {
         action: 'setStackSettings',
@@ -459,7 +459,7 @@ test.describe('Compose Manager isolated lifecycle (GUID stack)', () => {
       });
       expect(invalidExtraCompose.response.ok(), invalidExtraCompose.body).toBeTruthy();
       expect(invalidExtraCompose.json?.result, invalidExtraCompose.body).toBe('error');
-      expect(String(invalidExtraCompose.json?.message || '')).toContain('must not contain ".."');
+      expect(String(invalidExtraCompose.json?.message || '')).toContain('不能包含 ".."');
 
       const applySettings = await postForm(page, '/plugins/compose.manager/include/Exec.php', {
         action: 'setStackSettings',
@@ -502,7 +502,7 @@ test.describe('Compose Manager isolated lifecycle (GUID stack)', () => {
       });
       expect(disallowedExternalPath.response.ok(), disallowedExternalPath.body).toBeTruthy();
       expect(disallowedExternalPath.json?.result, disallowedExternalPath.body).toBe('error');
-      expect(String(disallowedExternalPath.json?.message || '')).toContain('must be under /mnt/ or /boot/config/');
+      expect(String(disallowedExternalPath.json?.message || '')).toContain('必须位于 /mnt/ 或 /boot/config/ 下');
 
       const sameAsProjectPath = await postForm(page, '/plugins/compose.manager/include/Exec.php', {
         action: 'setStackSettings',
@@ -511,7 +511,7 @@ test.describe('Compose Manager isolated lifecycle (GUID stack)', () => {
       });
       expect(sameAsProjectPath.response.ok(), sameAsProjectPath.body).toBeTruthy();
       expect(sameAsProjectPath.json?.result, sameAsProjectPath.body).toBe('error');
-      expect(String(sameAsProjectPath.json?.message || '')).toContain('cannot be the stack project folder');
+      expect(String(sameAsProjectPath.json?.message || '')).toContain('不能是该栈的项目文件夹');
 
       const missingExternalFile = await postForm(page, '/plugins/compose.manager/include/Exec.php', {
         action: 'setStackSettings',
@@ -520,7 +520,7 @@ test.describe('Compose Manager isolated lifecycle (GUID stack)', () => {
       });
       expect(missingExternalFile.response.ok(), missingExternalFile.body).toBeTruthy();
       expect(missingExternalFile.json?.result, missingExternalFile.body).toBe('error');
-      expect(String(missingExternalFile.json?.message || '')).toContain('External compose file does not exist');
+      expect(String(missingExternalFile.json?.message || '')).toContain('外部 Compose 文件不存在');
 
       const restoreSettings = await postForm(page, '/plugins/compose.manager/include/Exec.php', {
         action: 'setStackSettings',

@@ -26,6 +26,7 @@ $acePath = file_exists('/usr/local/emhttp/plugins/dynamix/javascript/ace/ace.js'
 <script src="<?php autov('/plugins/compose.manager/javascript/common.js'); ?>" type="text/javascript"></script>
 <script src="<?php autov('/plugins/compose.manager/javascript/qrcode/qrcode.min.js'); ?>" type="text/javascript"></script>
 <script src="<?php autov('/plugins/compose.manager/javascript/credentialManager.js'); ?>" type="text/javascript"></script>
+<script src="<?php autov('/plugins/compose.manager/javascript/composeIdentityMaintenance.js'); ?>" type="text/javascript"></script>
 <style>
     /* Toggle switch overrides */
     #compose-tab-settings .switch-button-background,
@@ -105,6 +106,28 @@ $acePath = file_exists('/usr/local/emhttp/plugins/dynamix/javascript/ace/ace.js'
 
     #compose-tab-settings {
         --compose-settings-anchor: 35%;
+    }
+
+    #compose-tab-maintenance .backup-section {
+        margin-bottom: 20px;
+    }
+
+    #compose-identity-report {
+        margin-top: 16px;
+        overflow-x: auto;
+    }
+
+    #compose-identity-report table {
+        width: 100%;
+    }
+
+    #compose-identity-report td {
+        vertical-align: top;
+        white-space: normal;
+    }
+
+    #compose-identity-report button {
+        margin: 4px 8px 4px 0;
     }
 
     /* Button styling */
@@ -875,7 +898,7 @@ $acePath = file_exists('/usr/local/emhttp/plugins/dynamix/javascript/ace/ace.js'
             }
         }
 
-        // Handle header menu toggle -> disable/enable compose-on-top and hide-from-docker
+        // Handle header menu toggle -> disable/enable compose-on-top
         // Saves and restores the original checked state of dependent settings so toggling
         // the header menu on then off preserves the user's previous selections.
         function toggleComposeOnTop() {
@@ -905,40 +928,6 @@ $acePath = file_exists('/usr/local/emhttp/plugins/dynamix/javascript/ace/ace.js'
                 if (typeof saved !== 'undefined') {
                     $onTop.prop('checked', saved).change();
                     $onTop.removeData('saved-state');
-                }
-            }
-            // Also toggle hide-from-docker (only available in non-tabbed mode)
-            toggleHideFromDocker();
-        }
-
-        // Handle header menu toggle -> disable/enable hide compose from docker tab
-        function toggleHideFromDocker() {
-            var headerMenuEnabled = $('#SHOW_COMPOSE_IN_HEADER_MENU').is(':checked');
-            var $wrapper = $('#docker-page-hide-wrapper');
-            if (headerMenuEnabled) {
-                // Save current state before disabling
-                var $hide = $('#HIDE_COMPOSE_FROM_DOCKER');
-                if (typeof $hide.data('saved-state') === 'undefined') {
-                    $hide.data('saved-state', $hide.is(':checked'));
-                }
-                if ($hide.is(':checked')) {
-                    $hide.prop('checked', false).change();
-                }
-                $wrapper.css({
-                    opacity: 0.4,
-                    pointerEvents: 'none'
-                });
-            } else {
-                $wrapper.css({
-                    opacity: 1,
-                    pointerEvents: ''
-                });
-                // Restore previously saved state
-                var $hide = $('#HIDE_COMPOSE_FROM_DOCKER');
-                var saved = $hide.data('saved-state');
-                if (typeof saved !== 'undefined') {
-                    $hide.prop('checked', saved).change();
-                    $hide.removeData('saved-state');
                 }
             }
         }
@@ -1373,7 +1362,7 @@ $acePath = file_exists('/usr/local/emhttp/plugins/dynamix/javascript/ace/ace.js'
                 }, 'user', 'debug', 'settings');
             }
 
-            if (settingsUnifiedState.activeTab === 'credits' || settingsUnifiedState.activeTab === 'log' || settingsUnifiedState.activeTab === 'credentials') {
+            if (settingsUnifiedState.activeTab === 'credits' || settingsUnifiedState.activeTab === 'log' || settingsUnifiedState.activeTab === 'credentials' || settingsUnifiedState.activeTab === 'maintenance') {
                 $('#global-settings-actions').addClass('hidden');
             } else {
                 $('#global-settings-actions').removeClass('hidden');
@@ -1433,7 +1422,6 @@ $acePath = file_exists('/usr/local/emhttp/plugins/dynamix/javascript/ace/ace.js'
 
         function clearDependentToggleSavedStateCache() {
             $('#SHOW_COMPOSE_ON_TOP').removeData('saved-state');
-            $('#HIDE_COMPOSE_FROM_DOCKER').removeData('saved-state');
             $('#HIDE_DOCKER_COMPOSE_CONTAINERS').removeData('saved-state');
             $('#ONLY_EXPAND_RUNNING_STACKS').removeData('saved-state');
         }
@@ -2616,6 +2604,7 @@ $acePath = file_exists('/usr/local/emhttp/plugins/dynamix/javascript/ace/ace.js'
     <div class="compose-tab active" data-tab="settings"><i class="fa fa-cog fa-fw"></i> _(设置)_</div>
     <div class="compose-tab" data-tab="updates"><i class="fa fa-refresh fa-fw"></i> _(更新)_</div>
     <div class="compose-tab" data-tab="backup"><i class="fa fa-archive fa-fw"></i> _(备份与恢复)_</div>
+    <div class="compose-tab" data-tab="maintenance"><i class="fa fa-wrench fa-fw"></i> _(维护)_</div>
     <div class="compose-tab" data-tab="credentials"><i class="fa fa-key fa-fw"></i> _(凭据)_</div>
     <div class="compose-tab" data-tab="log"><i class="fa fa-file-text-o fa-fw"></i> _(日志)_</div>
     <div class="compose-tab" data-tab="credits"><i class="fa fa-star fa-fw"></i> _(致谢)_</div>
@@ -2714,6 +2703,19 @@ $acePath = file_exists('/usr/local/emhttp/plugins/dynamix/javascript/ace/ace.js'
         </dl>
 
         <dl>
+            <dt style="cursor: help;" onclick="toggleHelp(this)">_(手动更新时默认包含已停止的服务)_:</dt>
+            <dd>
+                <input type="checkbox" name="UPDATE_INCLUDE_STOPPED_DEFAULT" id="UPDATE_INCLUDE_STOPPED_DEFAULT" class="compose-toggle" <?= ($cfg['UPDATE_INCLUDE_STOPPED_DEFAULT'] ?? 'false') == 'true' ? 'checked' : '' ?>>
+                <blockquote class="inline_help">
+                    被包含的已停止服务会在手动更新、强制更新和更新所有栈时被重新创建并启动。
+                    此项决定更新对话框中的初始选择；更改该选择只影响当次操作。
+                    禁用操作警告时，手动更新将直接使用此默认值，不再弹出对话框。
+                    自动更新会忽略此设置。已暂停/重启中的服务、一次性任务以及此前未部署的服务仍会被排除。
+                </blockquote>
+            </dd>
+        </dl>
+
+        <dl>
             <dt style="cursor: help;" onclick="toggleHelp(this)">_(创建缺失的外部网络)_:</dt>
             <dd>
                 <input type="checkbox" name="CREATE_MISSING_EXTERNAL_NETWORKS" id="CREATE_MISSING_EXTERNAL_NETWORKS" class="compose-toggle" <?= ($cfg['CREATE_MISSING_EXTERNAL_NETWORKS'] ?? 'false') == 'true' ? 'checked' : '' ?>>
@@ -2794,11 +2796,15 @@ $acePath = file_exists('/usr/local/emhttp/plugins/dynamix/javascript/ace/ace.js'
             </dd>
         </dl>
 
-        <dl style="opacity:0.7;pointer-events:none;" id="docker-page-hide-wrapper">
+        <dl id="docker-page-hide-wrapper">
             <dt style="cursor: help;" onclick="toggleHelp(this)">_(在 Docker 页面隐藏 Compose 容器)_:</dt>
             <dd>
                 <input type="checkbox" name="HIDE_COMPOSE_FROM_DOCKER" id="HIDE_COMPOSE_FROM_DOCKER" class="compose-toggle" <?= ($cfg['HIDE_COMPOSE_FROM_DOCKER'] ?? 'false') == 'true' ? 'checked' : '' ?>>
-                <blockquote class="inline_help">启用后，由 Compose 栈管理的容器将在 Docker 页面的容器表格中隐藏。<br> 当 Compose 栈显示在同一页面时（内联模式），可避免重复显示。<br> <em>仅在「在顶部菜单显示 Compose」关闭时（内联模式）可用。</em></blockquote>
+                <blockquote class="inline_help">
+                    启用后，由 Compose 栈管理的容器将在 Docker 页面的容器表格中隐藏。<br>
+                    无论是使用单独的 Compose 顶部菜单，还是在 Docker 页面显示 Compose 栈，均可生效。<br>
+                    这不会改变单独的仪表盘磁贴可见性设置。
+                </blockquote>
             </dd>
         </dl>
 
@@ -2883,6 +2889,45 @@ $acePath = file_exists('/usr/local/emhttp/plugins/dynamix/javascript/ace/ace.js'
             </dd>
         </dl>
     </form>
+</div>
+
+<!-- Maintenance Tab -->
+<div id="compose-tab-maintenance" class="compose-tab-content">
+    <blockquote class="inline_help" style="margin-bottom:20px;">
+        <strong>维护标签页</strong> — 运行明确的诊断检查并清除插件缓存。这些操作独立于「设置」的更改运行。
+    </blockquote>
+    <div class="backup-section">
+        <div class="title"><span class="left"><i class="fa fa-shield icon"></i>_(栈项目标识)_</span></div>
+        <dl>
+            <dt>_(项目标识检查)_:</dt>
+            <dd>
+                <button type="button" id="compose-identity-check">_(检查栈项目标识)_</button>
+                <p>_(将保存的项目名称与 Docker 资源证据进行比较。此检查不会更改标识，也不会重启容器。)_</p>
+            </dd>
+        </dl>
+        <div id="compose-identity-report" role="status" aria-live="polite"></div>
+    </div>
+    <div class="backup-section">
+        <div class="title"><span class="left"><i class="fa fa-eraser icon"></i>_(插件缓存)_</span></div>
+        <dl>
+            <dt style="cursor: help;" onclick="toggleHelp(this)">_(清除图标缓存)_:</dt>
+            <dd>
+                <input type="button" value="_(清除缓存)_" onclick="clearAllIconCache()" class="orange-button">
+                <blockquote class="inline_help">
+                    删除本地缓存的全部图标文件。下次加载页面时会重新下载并转换图标。
+                </blockquote>
+            </dd>
+        </dl>
+        <dl>
+            <dt style="cursor: help;" onclick="toggleHelp(this)">_(清除更新缓存)_:</dt>
+            <dd>
+                <input type="button" value="_(清除缓存)_" onclick="clearUpdateCache()" class="orange-button">
+                <blockquote class="inline_help">
+                    清除缓存的更新状态。当更新检查结果显示不正确时可使用。
+                </blockquote>
+            </dd>
+        </dl>
+    </div>
 </div>
 
 <!-- Updates Tab -->
@@ -2975,21 +3020,6 @@ $acePath = file_exists('/usr/local/emhttp/plugins/dynamix/javascript/ace/ace.js'
             </dd>
         </dl>
 
-        <dl>
-            <dt style="cursor: help;" onclick="toggleHelp(this)">_(清除图标缓存)_:</dt>
-            <dd>
-                <input type="button" value="_(清除缓存)_" onclick="clearAllIconCache()" class="orange-button">
-                <blockquote class="inline_help">删除本地缓存的全部图标文件。下次加载页面时会重新下载并转换图标。</blockquote>
-            </dd>
-        </dl>
-
-        <dl>
-            <dt style="cursor: help;" onclick="toggleHelp(this)">_(清除更新缓存)_:</dt>
-            <dd>
-                <input type="button" value="_(清除缓存)_" onclick="clearUpdateCache()" class="orange-button">
-                <blockquote class="inline_help">清除缓存的更新状态。当更新检查结果显示不正确时可使用。</blockquote>
-            </dd>
-        </dl>
     </div>
 
     <!-- Per-Stack Configuration Section -->

@@ -205,7 +205,7 @@ final class GitCredentialsTest extends TestCase
         $hint = \GitClone::httpsFailureHint($stderr, true);
 
         $this->assertNotNull($hint);
-        $this->assertStringContainsString('redirected to https://gitlab.example.com/group/project.git/', $hint);
+        $this->assertStringContainsString('重定向到 https://gitlab.example.com/group/project.git', $hint);
         // Without a credential a redirect is followed and needs no hint.
         $this->assertNull(\GitClone::httpsFailureHint($stderr, false));
     }
@@ -214,7 +214,7 @@ final class GitCredentialsTest extends TestCase
     {
         $stderr = "fatal: could not read Username for 'https://github.com': terminal prompts disabled\n";
 
-        $this->assertStringContainsString('needs a credential', (string) \GitClone::httpsFailureHint($stderr, false));
+        $this->assertStringContainsString('需要凭据', (string) \GitClone::httpsFailureHint($stderr, false));
         $this->assertNull(\GitClone::httpsFailureHint("fatal: repository 'https://github.com/x/y.git/' not found\n", false));
     }
 }

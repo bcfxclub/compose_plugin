@@ -172,7 +172,7 @@ final class GitDeployCheckTest extends TestCase
         // The volume is still checked: only networks are created by the setting.
         $problems = $this->check(missingNetworksWillBeCreated: true);
         $this->assertCount(1, $problems);
-        $this->assertStringContainsString("volume 'zz-ext'", $problems[0]);
+        $this->assertStringContainsString("外部 volume 'zz-ext' 不存在", $problems[0]);
     }
 
     // ----- paths -----
@@ -184,7 +184,7 @@ final class GitDeployCheckTest extends TestCase
         ]]));
         $problems = $this->check();
         $this->assertCount(1, $problems);
-        $this->assertStringContainsString('neither does ' . $this->mnt . '/user/apdata', $problems[0]);
+        $this->assertStringContainsString($this->mnt . '/user/apdata 也不存在', $problems[0]);
     }
 
     public function testNewShareInBindSourceIsAProblem(): void
@@ -218,7 +218,7 @@ final class GitDeployCheckTest extends TestCase
         $this->docker->setConfig($this->config(['image' => 'busybox', 'volumes' => [
             ['type' => 'bind', 'source' => '/compose-git-test-missing/user/appdata', 'target' => '/config'],
         ]]));
-        $this->assertStringContainsString('neither does /compose-git-test-missing', $this->check()[0]);
+        $this->assertStringContainsString('/compose-git-test-missing 也不存在', $this->check()[0]);
     }
 
     public function testMissingFolderBelowAnExistingTopFolderOutsideMntIsLeftForDocker(): void
@@ -306,7 +306,7 @@ final class GitDeployCheckTest extends TestCase
     {
         $this->docker->setConfig($this->config(['image' => 'busybox', 'container_name' => 'whoami']));
         $this->docker->addNamedContainer('whoami', 'otherstack');
-        $this->assertStringContainsString("belongs to 'otherstack'", $this->check()[0]);
+        $this->assertStringContainsString("它属于 'otherstack'", $this->check()[0]);
     }
 
     public function testContainerNameHeldByThisStackOrUnusedIsFine(): void

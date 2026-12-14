@@ -6035,6 +6035,2871 @@
       "en": "Required command not found: cp",
       "zh": "未找到所需命令：cp",
       "file": "_batch2"
+    },
+    {
+      "en": "Unable to inspect registry failure output.\\n",
+      "zh": "无法检查注册表失败输出。\\n",
+      "file": "source/compose.manager/scripts/registry_retry.php"
+    },
+    {
+      "en": "Unable to seek registry failure output.\\n",
+      "zh": "无法定位注册表失败输出。\\n",
+      "file": "source/compose.manager/scripts/registry_retry.php"
+    },
+    {
+      "en": "Unable to read registry failure output.\\n",
+      "zh": "无法读取注册表失败输出。\\n",
+      "file": "source/compose.manager/scripts/registry_retry.php"
+    },
+    {
+      "en": "Unable to parse registry failure output.\\n",
+      "zh": "无法解析注册表失败输出。\\n",
+      "file": "source/compose.manager/scripts/registry_retry.php"
+    },
+    {
+      "en": "Invalid registry Retry-After date; refusing an automatic retry.\\n",
+      "zh": "注册表 Retry-After 日期无效，拒绝自动重试。\\n",
+      "file": "source/compose.manager/scripts/registry_retry.php"
+    },
+    {
+      "en": "Unrecognized registry Retry-After value; refusing an automatic retry.\\n",
+      "zh": "无法识别注册表 Retry-After 值，拒绝自动重试。\\n",
+      "file": "source/compose.manager/scripts/registry_retry.php"
+    },
+    {
+      "en": "Expected canonical project, stack folder and pending policy.",
+      "zh": "需要规范的项目名、栈文件夹和待处理策略。",
+      "file": "source/compose.manager/scripts/mutation_boundary.php"
+    },
+    {
+      "en": "Unable to record stack mutation: ",
+      "zh": "无法记录栈变更：",
+      "file": "source/compose.manager/scripts/mutation_boundary.php"
+    },
+    {
+      "en": "Unable to capture registry pull output",
+      "zh": "无法捕获注册表拉取输出",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Unable to create registry pull diagnostics",
+      "zh": "无法创建注册表拉取诊断信息",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Unable to determine registry retry delay; refusing an automatic retry",
+      "zh": "无法确定注册表重试延迟，拒绝自动重试",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Unable to determine registry retry delay; refusing an automatic retry. Review the registry error above.",
+      "zh": "无法确定注册表重试延迟，拒绝自动重试。请查看上方的注册表错误。",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Registry rate limit requests a wait longer than 30 seconds; stopping without retrying. Try the update later.",
+      "zh": "注册表限流要求等待超过 30 秒，已停止且不再重试。请稍后再试更新。",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Registry rate limit persists after 2 retries; stopping. Try the update later.",
+      "zh": "注册表限流在重试 2 次后仍未解除，已停止。请稍后再试更新。",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Registry rate limit persists after 3 attempts; stopping. Try the update later.",
+      "zh": "注册表限流在尝试 3 次后仍未解除，已停止。请稍后再试更新。",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Registry rate limit; waiting $delay seconds before pull retry $pull_attempts of 2.",
+      "zh": "注册表限流；等待 $delay 秒后进行第 $pull_attempts 次拉取重试（共 2 次）。",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Could not write update outcome for $name",
+      "zh": "无法为 $name 写入更新结果",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Update outcome for $name: $outcome",
+      "zh": "$name 的更新结果：$outcome",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Failed to $phase stack $name (exit code: $code)",
+      "zh": "栈 $name ${phase}失败（退出码：$code）",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Missing resolved Compose services or project name.",
+      "zh": "缺少已解析的 Compose 服务或项目名。",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Invalid target image for ",
+      "zh": "目标镜像无效，服务：",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Pull failed for $name; retrying without buildable services and rebuilding",
+      "zh": "$name 拉取失败；正在跳过可构建服务重新拉取并重建",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Rebuilding images with latest base images...",
+      "zh": "正在用最新基础镜像重建镜像...",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Build with --pull failed for $name; retrying with local base images",
+      "zh": "$name 使用 --pull 构建失败；正在用本地基础镜像重试",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Build with --pull failed; retrying with local base images...",
+      "zh": "使用 --pull 构建失败；正在用本地基础镜像重试...",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Scoped updates cannot remove unrelated orphan containers; use a separate lifecycle action.",
+      "zh": "范围更新不能移除无关的孤立容器；请使用单独的生命周期操作。",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "apply remove-orphans during",
+      "zh": "处理 --remove-orphans ",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "enumerate containers for",
+      "zh": "列举容器",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "resolve profiles for",
+      "zh": "解析配置档",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "read profile metadata for",
+      "zh": "读取配置档元数据",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "resolve services for",
+      "zh": "解析服务",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "inspect containers for",
+      "zh": "检查容器",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "read container service metadata for",
+      "zh": "读取容器服务元数据",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Skipping service '$service': no longer defined in Compose.",
+      "zh": "跳过服务 '$service'：Compose 中已不再定义。",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Skipping update of $name/$service: service no longer defined",
+      "zh": "跳过更新 $name/$service：服务已不再定义",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Skipping service '$service': container state ${unsafe[$service]} requires attention.",
+      "zh": "跳过服务 '$service'：容器状态 ${unsafe[$service]} 需要处理。",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Skipping update of $name/$service: container state ${unsafe[$service]}",
+      "zh": "跳过更新 $name/$service：容器状态 ${unsafe[$service]}",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Leaving service '$service' unchanged: stopped containers are not included.",
+      "zh": "服务 '$service' 保持不变：未包含已停止的容器。",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Skipping update of $name/$service: mixed running and stopped replicas",
+      "zh": "跳过更新 $name/$service：运行中与已停止的副本混合",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "No eligible services for stack '$name'; no images or containers changed.",
+      "zh": "栈 '$name' 没有符合条件的服务；未更改任何镜像或容器。",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "resolve target images for",
+      "zh": "解析目标镜像",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "resolve target image for",
+      "zh": "解析目标镜像",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "inspect image for",
+      "zh": "检查镜像",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "No updates for stack '$name'.",
+      "zh": "栈 '$name' 没有更新。",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "create networks for",
+      "zh": "创建网络",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "enumerate updated images for",
+      "zh": "列举已更新的镜像",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Some superseded images for $name remain in use or could not be removed",
+      "zh": "$name 的一些已被取代的镜像仍在使用中或无法移除",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Eligible services updated; some services in stack '$name' were skipped.",
+      "zh": "符合条件的服务已更新；栈 '$name' 中的一些服务已被跳过。",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Selected services in stack '$name' updated successfully.",
+      "zh": "栈 '$name' 中选定的服务已更新成功。",
+      "file": "source/compose.manager/scripts/compose_update.sh"
+    },
+    {
+      "en": "Terminal viewer was not connected within 30 seconds; closing its listener.",
+      "zh": "终端查看器在 30 秒内未连接；正在关闭其监听器。",
+      "file": "source/compose.manager/scripts/compose_terminal_viewer.sh"
+    },
+    {
+      "en": "Unable to cancel queued operation receipt",
+      "zh": "无法取消排队的操作记录",
+      "file": "source/compose.manager/scripts/compose_terminal_session.sh"
+    },
+    {
+      "en": "Unable to clean up terminal control files",
+      "zh": "无法清理终端控制文件",
+      "file": "source/compose.manager/scripts/compose_terminal_session.sh"
+    },
+    {
+      "en": "Unable to save terminal receipt",
+      "zh": "无法保存终端记录",
+      "file": "source/compose.manager/scripts/compose_terminal_session.sh"
+    },
+    {
+      "en": "Unable to register terminal cancellation",
+      "zh": "无法登记终端取消",
+      "file": "source/compose.manager/scripts/compose_terminal_session.sh"
+    },
+    {
+      "en": "Command did not stop within 10 seconds; terminating remaining session processes.",
+      "zh": "命令在 10 秒内未停止；正在终止其余会话进程。",
+      "file": "source/compose.manager/scripts/compose_terminal_session.sh"
+    },
+    {
+      "en": "Unable to open terminal output files.\\n",
+      "zh": "无法打开终端输出文件。\\n",
+      "file": "source/compose.manager/scripts/compose_terminal_output.php"
+    },
+    {
+      "en": "Unable to read command output.\\n",
+      "zh": "无法读取命令输出。\\n",
+      "file": "source/compose.manager/scripts/compose_terminal_output.php"
+    },
+    {
+      "en": "Unable to publish native detach readiness.\\n",
+      "zh": "无法发布原生分离就绪状态。\\n",
+      "file": "source/compose.manager/scripts/compose_terminal_output.php"
+    },
+    {
+      "en": "Unable to save stack command log.\\n",
+      "zh": "无法保存栈命令日志。\\n",
+      "file": "source/compose.manager/scripts/compose_terminal_output.php"
+    },
+    {
+      "en": "Unable to lock terminal output.\\n",
+      "zh": "无法锁定终端输出。\\n",
+      "file": "source/compose.manager/scripts/compose_terminal_output.php"
+    },
+    {
+      "en": "Unable to rotate terminal output.\\n",
+      "zh": "无法轮换终端输出。\\n",
+      "file": "source/compose.manager/scripts/compose_terminal_output.php"
+    },
+    {
+      "en": "[Earlier output omitted from live viewer; see the stack command log.]\\n",
+      "zh": "[较早的输出已在实时查看器中省略；请查看栈命令日志。]\\n",
+      "file": "source/compose.manager/scripts/compose_terminal_output.php"
+    },
+    {
+      "en": "Unable to save terminal output generation.\\n",
+      "zh": "无法保存终端输出代次。\\n",
+      "file": "source/compose.manager/scripts/compose_terminal_output.php"
+    },
+    {
+      "en": "Unable to save command output.\\n",
+      "zh": "无法保存命令输出。\\n",
+      "file": "source/compose.manager/scripts/compose_terminal_output.php"
+    },
+    {
+      "en": "=== Compose Manager Background Run ===",
+      "zh": "=== Compose Manager 后台运行 ===",
+      "file": "source/compose.manager/scripts/compose_background.sh"
+    },
+    {
+      "en": "Could not create background update outcome file",
+      "zh": "无法创建后台更新结果文件",
+      "file": "source/compose.manager/scripts/compose_background.sh"
+    },
+    {
+      "en": "Update returned an invalid outcome: $OUTCOME",
+      "zh": "更新返回了无效的结果：$OUTCOME",
+      "file": "source/compose.manager/scripts/compose_background.sh"
+    },
+    {
+      "en": "Some services in '$PROJECT_NAME' were skipped for safety. Review the update log.",
+      "zh": "'$PROJECT_NAME' 中的部分服务出于安全原因被跳过，请查看更新日志。",
+      "file": "source/compose.manager/scripts/compose_background.sh"
+    },
+    {
+      "en": "Stack update incomplete: $PROJECT_NAME",
+      "zh": "栈更新不完整：$PROJECT_NAME",
+      "file": "source/compose.manager/scripts/compose_background.sh"
+    },
+    {
+      "en": "No eligible services in '$PROJECT_NAME'; no images or containers changed.",
+      "zh": "'$PROJECT_NAME' 中没有符合条件的服务；镜像与容器均未更改。",
+      "file": "source/compose.manager/scripts/compose_background.sh"
+    },
+    {
+      "en": "Stack update skipped: $PROJECT_NAME",
+      "zh": "栈更新已跳过：$PROJECT_NAME",
+      "file": "source/compose.manager/scripts/compose_background.sh"
+    },
+    {
+      "en": "Usage: $0 -cupdate <compose.sh arguments>, or <compose_file> <project_name>",
+      "zh": "用法：$0 -cupdate <compose.sh 参数>，或 <compose_file> <project_name>",
+      "file": "source/compose.manager/scripts/compose_autoupdate.sh"
+    },
+    {
+      "en": "Could not create auto-update output files",
+      "zh": "无法创建自动更新输出文件",
+      "file": "source/compose.manager/scripts/compose_autoupdate.sh"
+    },
+    {
+      "en": "Auto-update returned an invalid outcome: $outcome",
+      "zh": "自动更新返回了无效的结果：$outcome",
+      "file": "source/compose.manager/scripts/compose_autoupdate.sh"
+    },
+    {
+      "en": "Auto-update failed for '$project_name'. Recent output: $(tail -n 40 ",
+      "zh": "'$project_name' 自动更新失败。最近的输出：$(tail -n 40 ",
+      "file": "source/compose.manager/scripts/compose_autoupdate.sh"
+    },
+    {
+      "en": "Auto-update failed: $project_name",
+      "zh": "自动更新失败：$project_name",
+      "file": "source/compose.manager/scripts/compose_autoupdate.sh"
+    },
+    {
+      "en": "Stack update incomplete: $project_name",
+      "zh": "栈更新不完整：$project_name",
+      "file": "source/compose.manager/scripts/compose_autoupdate.sh"
+    },
+    {
+      "en": "Some services in '$project_name' were skipped for safety. Review the update log.",
+      "zh": "'$project_name' 中的部分服务出于安全原因被跳过，请查看更新日志。",
+      "file": "source/compose.manager/scripts/compose_autoupdate.sh"
+    },
+    {
+      "en": "Stack updated: $project_name",
+      "zh": "栈已更新：$project_name",
+      "file": "source/compose.manager/scripts/compose_autoupdate.sh"
+    },
+    {
+      "en": "Stack '$project_name' was updated successfully.",
+      "zh": "栈 '$project_name' 已更新成功。",
+      "file": "source/compose.manager/scripts/compose_autoupdate.sh"
+    },
+    {
+      "en": "Unable to renew pending recheck after operation for $name",
+      "zh": "无法为 $name 续期操作后的待复查标记",
+      "file": "source/compose.manager/scripts/compose.sh"
+    },
+    {
+      "en": "Unable to remove registry pull diagnostics",
+      "zh": "无法删除注册表拉取诊断信息",
+      "file": "source/compose.manager/scripts/compose.sh"
+    },
+    {
+      "en": "Invalid resolved project name",
+      "zh": "解析出的项目名无效",
+      "file": "source/compose.manager/scripts/compose.sh"
+    },
+    {
+      "en": "Unable to record mutation for $name; refusing operation",
+      "zh": "无法为 $name 记录变更；拒绝执行操作",
+      "file": "source/compose.manager/scripts/compose.sh"
+    },
+    {
+      "en": "Image preparation failed for $name; containers were not started",
+      "zh": "$name 的镜像准备失败；容器未启动",
+      "file": "source/compose.manager/scripts/compose.sh"
+    },
+    {
+      "en": "Image preparation failed; containers were not started.",
+      "zh": "镜像准备失败；容器未启动。",
+      "file": "source/compose.manager/scripts/compose.sh"
+    },
+    {
+      "en": "Job",
+      "zh": "作业",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "One-off Compose jobs are not update targets.",
+      "zh": "一次性 Compose 作业不是更新目标。",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "Pinned",
+      "zh": "已固定",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "Image is pinned to a digest.",
+      "zh": "镜像已固定到某个 digest。",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "Current",
+      "zh": "已是最新",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "Container matches the checked target.",
+      "zh": "容器与已检查的目标一致。",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "Available",
+      "zh": "有可用更新",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "A newer image is available remotely and must be downloaded.",
+      "zh": "远程有更新的镜像，需要下载。",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "Downloaded",
+      "zh": "已下载",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "The checked replacement application image is local, but this container has not been recreated with it.",
+      "zh": "已检查的替代应用镜像已在本地，但此容器尚未用它重建。",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "Rebuild",
+      "zh": "需重建",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "The application must be rebuilt with the newer base image. Downloading the base alone is not enough.",
+      "zh": "应用必须用更新的基础镜像重建，仅下载基础镜像还不够。",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "Unchecked",
+      "zh": "未检查",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "Readiness is unknown. Run Check for Updates for fresh evidence.",
+      "zh": "就绪状态未知。请运行“检查更新”获取最新结果。",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "Pending",
+      "zh": "待确认",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "An update was detected, but download/build readiness has not been verified.",
+      "zh": "已检测到更新，但尚未确认下载/构建就绪状态。",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "The application includes the checked base layers. Local source changes are not checked.",
+      "zh": "应用已包含已检查的基础镜像层。本地源码改动不在检查范围内。",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": " updates",
+      "zh": " 个更新",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "All pinned",
+      "zh": "全部已固定",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "No checked containers.",
+      "zh": "没有已检查的容器。",
+      "file": "source/compose.manager/javascript/composeUpdateStatus.js"
+    },
+    {
+      "en": "Update check failed",
+      "zh": "更新检查失败",
+      "file": "source/compose.manager/javascript/composeUpdateChecks.js"
+    },
+    {
+      "en": "Unable to acknowledge image recheck",
+      "zh": "无法确认镜像复查结果",
+      "file": "source/compose.manager/javascript/composeUpdateChecks.js"
+    },
+    {
+      "en": "Image check completed",
+      "zh": "镜像检查已完成",
+      "file": "source/compose.manager/javascript/composeUpdateChecks.js"
+    },
+    {
+      "en": "The result was received, but its pending recheck could not be acknowledged. Refresh or check again to retry.",
+      "zh": "已收到检查结果，但无法确认其待复查状态。请刷新或再次检查以重试。",
+      "file": "source/compose.manager/javascript/composeUpdateChecks.js"
+    },
+    {
+      "en": "The server did not return an update result.",
+      "zh": "服务器未返回更新结果。",
+      "file": "source/compose.manager/javascript/composeUpdateChecks.js"
+    },
+    {
+      "en": "The server did not return update results.",
+      "zh": "服务器未返回更新结果。",
+      "file": "source/compose.manager/javascript/composeUpdateChecks.js"
+    },
+    {
+      "en": "The update check request failed.",
+      "zh": "更新检查请求失败。",
+      "file": "source/compose.manager/javascript/composeUpdateChecks.js"
+    },
+    {
+      "en": "Unable to read pending image rechecks",
+      "zh": "无法读取待复查的镜像",
+      "file": "source/compose.manager/javascript/composeUpdateChecks.js"
+    },
+    {
+      "en": "Pending image checks unavailable",
+      "zh": "待复查的镜像检查不可用",
+      "file": "source/compose.manager/javascript/composeUpdateChecks.js"
+    },
+    {
+      "en": "Could not load pending rechecks. Refresh to retry; saved evidence has not been cleared.",
+      "zh": "无法加载待复查列表。请刷新重试；已保存的检查证据未被清除。",
+      "file": "source/compose.manager/javascript/composeUpdateChecks.js"
+    },
+    {
+      "en": "Last check was ",
+      "zh": "上次检查在 ",
+      "file": "source/compose.manager/javascript/composeUpdateChecks.js"
+    },
+    {
+      "en": " minutes ago, interval is ",
+      "zh": " 分钟前，检查间隔为 ",
+      "file": "source/compose.manager/javascript/composeUpdateChecks.js"
+    },
+    {
+      "en": "Unable to load saved update status",
+      "zh": "无法加载已保存的更新状态",
+      "file": "source/compose.manager/javascript/composeUpdateChecks.js"
+    },
+    {
+      "en": "This Up runs detached (-d). Cancelling interrupts preparation or startup; it does not run Stop or Down. Containers may already have been created or started and may remain running.",
+      "zh": "此次 Up 以分离模式（-d）运行。取消会中断准备或启动；不会执行 Stop 或 Down。容器可能已经创建或启动，并可能继续运行。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "This interrupts Down. Containers and networks already removed will not be restored; remaining resources may still exist.",
+      "zh": "这会中断 Down。已移除的容器和网络不会恢复；其余资源可能仍然存在。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "This interrupts stopping the stack. Containers already stopped stay stopped; others may still be running.",
+      "zh": "这会中断停止栈的操作。已停止的容器保持停止；其他容器可能仍在运行。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "This interrupts image downloads. Images already downloaded remain; this action does not recreate or stop containers.",
+      "zh": "这会中断镜像下载。已下载的镜像会保留；此操作不会重建或停止容器。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "This interrupts the update. Images may already have been pulled or built, and containers may already have been stopped or recreated. The stack may be partially updated.",
+      "zh": "这会中断更新。镜像可能已经拉取或构建，容器可能已经停止或重建。栈可能只更新了一部分。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "This interrupts the Git deployment. Repository files may already have changed, and containers may already have been stopped or recreated. The stack may be partially deployed.",
+      "zh": "这会中断 Git 部署。仓库文件可能已经更改，容器可能已经停止或重建。栈可能只部署了一部分。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Stop this command?\\n\\n",
+      "zh": "停止此命令？\\n\\n",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "This Up is attached. Stopping it can stop the stack containers. Use Detach instead to leave them running.",
+      "zh": "此次 Up 处于附着状态。停止它可能会停止栈的容器。如需让容器继续运行，请改用“分离”。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Cancelling interrupts the current operation. Depending on the command, containers may be stopped or left partially changed.",
+      "zh": "取消会中断当前操作。根据命令不同，容器可能会被停止或只完成部分更改。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "\\n\\nThis applies to the whole batch: the current action is interrupted and remaining queued actions are cancelled. Earlier actions are not undone.",
+      "zh": "\\n\\n这适用于整个批次：当前操作会被中断，其余排队的操作会被取消。已完成的操作不会撤销。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "\\n\\nThe exact execution phase is not tracked. Changes already made will not be undone. Check the stack state afterward.",
+      "zh": "\\n\\n不跟踪确切的执行阶段。已做出的更改不会撤销。之后请检查栈的状态。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Detaching from logs...",
+      "zh": "正在从日志分离...",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Unable to detach: ",
+      "zh": "无法分离：",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": " The command has not been stopped.",
+      "zh": " 命令未被停止。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "The page CSRF token is unavailable. Reload the Compose page.",
+      "zh": "页面 CSRF 令牌不可用，请重新加载 Compose 页面。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Invalid terminal response.",
+      "zh": "终端响应无效。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Invalid command output response.",
+      "zh": "命令输出响应无效。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Unable to read saved output: ",
+      "zh": "无法读取已保存的输出：",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": " Retrying...",
+      "zh": " 正在重试...",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": " Showing saved output instead.",
+      "zh": " 改为显示已保存的输出。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Connecting to live terminal (attempt ",
+      "zh": "正在连接实时终端（第 ",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": " of 3)...",
+      "zh": " 次尝试，共 3 次）...",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": " Saved output remains available.",
+      "zh": " 已保存的输出仍可查看。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "The live viewer connection is not ready.",
+      "zh": "实时查看器连接尚未就绪。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Couldn\\'t connect to the live terminal. ",
+      "zh": "无法连接到实时终端。 ",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Invalid terminal session receipt.",
+      "zh": "终端会话记录无效。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Detach was not confirmed within 10 seconds. The command has not been stopped. Keep this viewer open and check the output.",
+      "zh": "10 秒内未确认分离。命令未被停止。请保持此查看器打开并检查输出。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Command completed.",
+      "zh": "命令已完成。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Command ended with exit code ",
+      "zh": "命令已结束，退出码为 ",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": ". Review the output.",
+      "zh": "。请查看输出。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Stopping command...",
+      "zh": "正在停止命令...",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Following stack logs. Detach closes this session without stopping containers.",
+      "zh": "正在跟随栈日志。“分离”会关闭此会话，但不会停止容器。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Starting or following logs. Native Detach becomes available when Compose advertises d Detach; older versions may not support it.",
+      "zh": "正在启动或跟随日志。当 Compose 显示 d Detach 时，原生分离功能可用；旧版本可能不支持。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Closing this viewer will leave the command running.",
+      "zh": "关闭此查看器后，命令会继续运行。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Live terminal connected.",
+      "zh": "实时终端已连接。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Couldn\\'t connect to the live terminal.",
+      "zh": "无法连接到实时终端。",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Unable to confirm detach. The command has not been stopped. ",
+      "zh": "无法确认分离。命令未被停止。 ",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Unable to check command status: ",
+      "zh": "无法检查命令状态：",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Unable to stop command: ",
+      "zh": "无法停止命令：",
+      "file": "source/compose.manager/javascript/composeTerminal.js"
+    },
+    {
+      "en": "Completion check failed",
+      "zh": "完成检查失败",
+      "file": "source/compose.manager/javascript/composeOperations.js"
+    },
+    {
+      "en": "Completion check request failed",
+      "zh": "完成检查请求失败",
+      "file": "source/compose.manager/javascript/composeOperations.js"
+    },
+    {
+      "en": "No mismatch found",
+      "zh": "未发现不匹配",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Owner decision required",
+      "zh": "需要确定归属",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Ownership needs review",
+      "zh": "归属需要核查",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Unable to verify",
+      "zh": "无法核实",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "No runtime evidence",
+      "zh": "无运行时证据",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Project identity check failed",
+      "zh": "项目标识检查失败",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "No stacks found.",
+      "zh": "没有找到栈。",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": " stacks checked; ",
+      "zh": " 个栈已检查；",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": " need ownership review.",
+      "zh": " 个需要核查归属。",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Stack",
+      "zh": "栈",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Project name",
+      "zh": "项目名称",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Result",
+      "zh": "结果",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Details / Actions",
+      "zh": "详情 / 操作",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Use project: ",
+      "zh": "使用项目：",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Change saved project identity?",
+      "zh": "更改已保存的项目标识？",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Use \"",
+      "zh": "将“",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "\" for \"",
+      "zh": "”用于“",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "\"? Future Compose actions will target this project. No containers will be restarted now.",
+      "zh": "”吗？今后的 Compose 操作将以该项目为目标。现在不会重启任何容器。",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Use this project",
+      "zh": "使用该项目",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Failed to save project identity.",
+      "zh": "保存项目标识失败。",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Could not save project identity. Check the connection and run the check again before retrying.",
+      "zh": "无法保存项目标识。请检查连接并重新运行检查后再重试。",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Checking project identities...",
+      "zh": "正在检查项目标识...",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Invalid project identity report. Run the check again.",
+      "zh": "项目标识报告无效。请重新运行检查。",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": "Could not check project identities. Check the connection and try again.",
+      "zh": "无法检查项目标识。请检查连接后重试。",
+      "file": "source/compose.manager/javascript/composeIdentityMaintenance.js"
+    },
+    {
+      "en": " is also used by: ",
+      "zh": " 还被以下栈使用：",
+      "file": "source/compose.manager/javascript/composeEditorSources.js"
+    },
+    {
+      "en": "Sharing could not be checked for: ",
+      "zh": "无法检查以下栈的共享情况：",
+      "file": "source/compose.manager/javascript/composeEditorSources.js"
+    },
+    {
+      "en": "Saving changes the shared source, not just this stack. Running containers are not automatically recreated.",
+      "zh": "保存会更改共享源文件，而不仅仅是当前栈。正在运行的容器不会自动重建。",
+      "file": "source/compose.manager/javascript/composeEditorSources.js"
+    },
+    {
+      "en": "Shared-file check failed",
+      "zh": "共享文件检查失败",
+      "file": "source/compose.manager/javascript/composeEditorSources.js"
+    },
+    {
+      "en": "Unable to check shared files.",
+      "zh": "无法检查共享文件。",
+      "file": "source/compose.manager/javascript/composeEditorSources.js"
+    },
+    {
+      "en": "Preference save failed",
+      "zh": "保存偏好失败",
+      "file": "source/compose.manager/javascript/composeEditorSources.js"
+    },
+    {
+      "en": "Unable to save the warning preference.",
+      "zh": "无法保存警告偏好。",
+      "file": "source/compose.manager/javascript/composeEditorSources.js"
+    },
+    {
+      "en": "The file revision was not loaded. Copy your edits before reopening the editor.",
+      "zh": "文件版本尚未加载。请先复制你的修改，再重新打开编辑器。",
+      "file": "source/compose.manager/javascript/composeEditorSources.js"
+    },
+    {
+      "en": "Editor changed. Reopen the stack before saving.",
+      "zh": "编辑器已更改。请重新打开该栈后再保存。",
+      "file": "source/compose.manager/javascript/composeEditorSources.js"
+    },
+    {
+      "en": "Shared sources changed during confirmation. Review and save again.",
+      "zh": "确认期间共享源文件已更改。请检查后重新保存。",
+      "file": "source/compose.manager/javascript/composeEditorSources.js"
+    },
+    {
+      "en": "Save shared source?",
+      "zh": "保存共享源文件？",
+      "file": "source/compose.manager/javascript/composeEditorSources.js"
+    },
+    {
+      "en": "<label><input id=\"shared-source-confirm-dismiss\" type=\"checkbox\"> Don\\'t show again for this stack</label>",
+      "zh": "<label><input id=\"shared-source-confirm-dismiss\" type=\"checkbox\"> 此栈不再显示共享文件警告</label>",
+      "file": "source/compose.manager/javascript/composeEditorSources.js"
+    },
+    {
+      "en": "Save shared file",
+      "zh": "保存共享文件",
+      "file": "source/compose.manager/javascript/composeEditorSources.js"
+    },
+    {
+      "en": "Save cancelled. Your unsaved changes have been retained.",
+      "zh": "已取消保存。未保存的更改已保留。",
+      "file": "source/compose.manager/javascript/composeEditorSources.js"
+    },
+    {
+      "en": "Unable to save warning preference.",
+      "zh": "无法保存警告偏好。",
+      "file": "source/compose.manager/javascript/composeEditorSources.js"
+    },
+    {
+      "en": "<option value=\"\" disabled>(none)</option>",
+      "zh": "<option value=\"\" disabled>（无）</option>",
+      "file": "source/compose.manager/javascript/composeColumnCustomizer.js"
+    },
+    {
+      "en": "-hidden\">Hidden</label>",
+      "zh": "-hidden\">隐藏</label>",
+      "file": "source/compose.manager/javascript/composeColumnCustomizer.js"
+    },
+    {
+      "en": "\" data-action=\"selected-right\" title=\"Show selected\" aria-label=\"Show selected\">&gt;</div>",
+      "zh": "\" data-action=\"selected-right\" title=\"显示所选\" aria-label=\"显示所选\">&gt;</div>",
+      "file": "source/compose.manager/javascript/composeColumnCustomizer.js"
+    },
+    {
+      "en": "\" data-action=\"all-right\" title=\"Show all\" aria-label=\"Show all\">&gt;&gt;</div>",
+      "zh": "\" data-action=\"all-right\" title=\"显示全部\" aria-label=\"显示全部\">&gt;&gt;</div>",
+      "file": "source/compose.manager/javascript/composeColumnCustomizer.js"
+    },
+    {
+      "en": "\" data-action=\"selected-left\" title=\"Hide selected\" aria-label=\"Hide selected\">&lt;</div>",
+      "zh": "\" data-action=\"selected-left\" title=\"隐藏所选\" aria-label=\"隐藏所选\">&lt;</div>",
+      "file": "source/compose.manager/javascript/composeColumnCustomizer.js"
+    },
+    {
+      "en": "\" data-action=\"all-left\" title=\"Hide all\" aria-label=\"Hide all\">&lt;&lt;</div>",
+      "zh": "\" data-action=\"all-left\" title=\"隐藏全部\" aria-label=\"隐藏全部\">&lt;&lt;</div>",
+      "file": "source/compose.manager/javascript/composeColumnCustomizer.js"
+    },
+    {
+      "en": "-visible\">Visible</label>",
+      "zh": "-visible\">显示</label>",
+      "file": "source/compose.manager/javascript/composeColumnCustomizer.js"
+    },
+    {
+      "en": "\" data-action=\"move-up\" title=\"Move up\" aria-label=\"Move selected column up\">&uarr;</div>",
+      "zh": "\" data-action=\"move-up\" title=\"上移\" aria-label=\"上移所选列\">&uarr;</div>",
+      "file": "source/compose.manager/javascript/composeColumnCustomizer.js"
+    },
+    {
+      "en": "\" data-action=\"move-down\" title=\"Move down\" aria-label=\"Move selected column down\">&darr;</div>",
+      "zh": "\" data-action=\"move-down\" title=\"下移\" aria-label=\"下移所选列\">&darr;</div>",
+      "file": "source/compose.manager/javascript/composeColumnCustomizer.js"
+    },
+    {
+      "en": "<div class=\"compose-modal-header\"><span>Column Visibility</span>",
+      "zh": "<div class=\"compose-modal-header\"><span>列可见性</span>",
+      "file": "source/compose.manager/javascript/composeColumnCustomizer.js"
+    },
+    {
+      "en": "Stack Columns",
+      "zh": "栈列",
+      "file": "source/compose.manager/javascript/composeColumnCustomizer.js"
+    },
+    {
+      "en": "Service Columns",
+      "zh": "服务列",
+      "file": "source/compose.manager/javascript/composeColumnCustomizer.js"
+    },
+    {
+      "en": "<button class=\"compose-modal-btn compose-modal-btn-save\" type=\"button\" onclick=\"composeColCustomizer.saveAndClose();\">Save</button>",
+      "zh": "<button class=\"compose-modal-btn compose-modal-btn-save\" type=\"button\" onclick=\"composeColCustomizer.saveAndClose();\">保存</button>",
+      "file": "source/compose.manager/javascript/composeColumnCustomizer.js"
+    },
+    {
+      "en": "<button class=\"compose-modal-btn compose-modal-btn-cancel\" type=\"button\" onclick=\"composeColCustomizer.closeModal();\">Cancel</button>",
+      "zh": "<button class=\"compose-modal-btn compose-modal-btn-cancel\" type=\"button\" onclick=\"composeColCustomizer.closeModal();\">取消</button>",
+      "file": "source/compose.manager/javascript/composeColumnCustomizer.js"
+    },
+    {
+      "en": "<span>Columns</span>",
+      "zh": "<span>列</span>",
+      "file": "source/compose.manager/javascript/composeColumnCustomizer.js"
+    },
+    {
+      "en": "Sign in with the one-click button above, or generate a Personal Access Token with <code>read:packages</code> scope.",
+      "zh": "使用上方的按钮一键登录，或生成一个具有 <code>read:packages</code> 权限的个人访问令牌。",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Create a Personal Access Token with <b>Read-only</b> permissions in Docker Hub Account Settings. Use your Docker Hub username (not email).",
+      "zh": "在 Docker Hub 账号设置中创建具有<b>只读</b>权限的个人访问令牌。用户名请填 Docker Hub 用户名（不是邮箱）。",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Create a Personal Access Token with <code>read_registry</code> scope, or use a Project / Group Deploy Token.",
+      "zh": "创建具有 <code>read_registry</code> 权限的个人访问令牌，或使用项目/群组部署令牌。",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "For private ECR, set registry to <code>&lt;account&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com</code>, username to <code>AWS</code>, and token from <code>aws ecr get-login-password</code>.",
+      "zh": "私有 ECR 请把仓库地址设为 <code>&lt;account&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com</code>，用户名填 <code>AWS</code>，令牌取自 <code>aws ecr get-login-password</code>。",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Set registry to <code>&lt;name&gt;.azurecr.io</code>. Generate credentials in ACR under Access Keys or Tokens.",
+      "zh": "请把仓库地址设为 <code>&lt;name&gt;.azurecr.io</code>，并在 ACR 的“访问密钥”或“令牌”中生成凭据。",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "For Artifact Registry (<code>&lt;region&gt;-docker.pkg.dev</code>) or Container Registry (<code>gcr.io</code>), use username <code>_json_key</code> and paste the JSON service account key.",
+      "zh": "Artifact Registry（<code>&lt;region&gt;-docker.pkg.dev</code>）或 Container Registry（<code>gcr.io</code>）请使用用户名 <code>_json_key</code>，并粘贴服务账号的 JSON 密钥。",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Enter your custom registry hostname (e.g. <code>registry.example.com</code>), username, and authentication token or password.",
+      "zh": "请输入自定义镜像仓库的主机名（例如 <code>registry.example.com</code>）、用户名，以及认证令牌或密码。",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "For a private repository that a git stack deploys from. Set the host to the git server only, such as <code>github.com</code> or <code>git.example.com:3000</code>. Use a token that can only read the repository, such as a GitHub fine-grained token with read access to its contents. Choose it when adding a git stack, or give it to a stack with <code>compose-git</code> (<code>--credential</code>).",
+      "zh": "用于 Git 栈部署的私有仓库。主机名只填 Git 服务器，例如 <code>github.com</code> 或 <code>git.example.com:3000</code>。请使用仅能读取该仓库的令牌，例如具有内容读取权限的 GitHub 细粒度令牌。添加 Git 栈时选择它，或用 <code>compose-git</code>（<code>--credential</code>）指定给某个栈。",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "<div class=\"credential-modal-header\"><h3 id=\"credential-modal-title\">Add credential</h3><button type=\"button\" class=\"credential-close\" title=\"Close\"><i class=\"fa fa-times\"></i></button></div>",
+      "zh": "<div class=\"credential-modal-header\"><h3 id=\"credential-modal-title\">添加凭据</h3><button type=\"button\" class=\"credential-close\" title=\"Close\"><i class=\"fa fa-times\"></i></button></div>",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "<label for=\"credential-provider\">Provider</label><select id=\"credential-provider\">",
+      "zh": "<label for=\"credential-provider\">提供方</label><select id=\"credential-provider\">",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "<button type=\"button\" id=\"credential-github-signin\"><i class=\"fa fa-github\"></i> Sign in with GitHub</button>",
+      "zh": "<button type=\"button\" id=\"credential-github-signin\"><i class=\"fa fa-github\"></i>使用 GitHub 登录</button>",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "<p>Enter this code on GitHub:</p>",
+      "zh": "<p>请在 GitHub 上输入此代码：</p>",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "<button type=\"button\" id=\"credential-github-copy\" title=\"Copy code\"><i class=\"fa fa-copy\"></i> Copy</button>",
+      "zh": "<button type=\"button\" id=\"credential-github-copy\" title=\"复制代码\"><i class=\"fa fa-copy\"></i>复制</button>",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "<div id=\"credential-secret-wrap\"><label for=\"credential-secret\">Access token / Password</label><input id=\"credential-secret\" type=\"password\" autocomplete=\"new-password\" placeholder=\"Required for new credentials\"><div class=\"credential-help\">Use a read-only token whenever possible. Existing tokens are encrypted and never shown.</div></div>",
+      "zh": "<div id=\"credential-secret-wrap\"><label for=\"credential-secret\">Access token / Password</label><input id=\"credential-secret\" type=\"password\" autocomplete=\"new-password\" placeholder=\"新建凭据时必填\"><div class=\"credential-help\">Use a read-only token whenever possible. Existing tokens are encrypted and never shown.</div></div>",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "<div class=\"credential-modal-actions\"><button type=\"button\" class=\"credential-cancel\">Cancel</button><button type=\"button\" class=\"credential-save\">Save credential</button></div>",
+      "zh": "<div class=\"credential-modal-actions\"><button type=\"button\" class=\"credential-cancel\">取消</button><button type=\"button\" class=\"credential-save\">Save credential</button></div>",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Leave empty to keep existing token",
+      "zh": "留空则保留现有令牌",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Unable to start GitHub sign-in.",
+      "zh": "无法启动 GitHub 登录。",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Waiting for authorization...",
+      "zh": "正在等待授权...",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Code copied. Waiting for authorization...",
+      "zh": "代码已复制，正在等待授权...",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Unable to reach GitHub sign-in service.",
+      "zh": "无法连接 GitHub 登录服务。",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "GitHub sign-in failed.",
+      "zh": "GitHub 登录失败。",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Authorization was denied.",
+      "zh": "授权被拒绝。",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Authorization expired. Try again.",
+      "zh": "授权已过期，请重试。",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Unable to check authorization. Retrying...",
+      "zh": "无法检查授权，正在重试...",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Add credential",
+      "zh": "添加凭据",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Unable to save credential.",
+      "zh": "无法保存凭据。",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "<tr><td colspan=\"6\" class=\"credential-empty\">No credentials saved.</td></tr>",
+      "zh": "<tr><td colspan=\"6\" class=\"credential-empty\">尚未保存任何凭据。</td></tr>",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Not assigned",
+      "zh": "未分配",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "<button type=\"button\" title=\"Test credential\"><i class=\"fa fa-plug\"></i></button>",
+      "zh": "<button type=\"button\" title=\"测试凭据\"><i class=\"fa fa-plug\"></i></button>",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Credential is valid",
+      "zh": "凭据有效",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": " It may have expired or been revoked.",
+      "zh": " 它可能已过期或被吊销。",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Renew access",
+      "zh": "续期授权",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Remove it from: ",
+      "zh": "请先从以下位置移除：",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Delete credential?",
+      "zh": "删除凭据？",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Anonymous / no credential",
+      "zh": "匿名或无凭据",
+      "file": "source/compose.manager/javascript/credentialManager.js"
+    },
+    {
+      "en": "Image update check incomplete",
+      "zh": "镜像更新检查不完整",
+      "file": "source/compose.manager/include/UpdateCheck.php"
+    },
+    {
+      "en": "Container image digest unavailable",
+      "zh": "容器镜像 digest 不可用",
+      "file": "source/compose.manager/include/UpdateCheck.php"
+    },
+    {
+      "en": "Build base image unavailable for update check",
+      "zh": "构建基础镜像不可用，无法检查更新",
+      "file": "source/compose.manager/include/UpdateCheck.php"
+    },
+    {
+      "en": "Build base image update check incomplete",
+      "zh": "构建基础镜像更新检查不完整",
+      "file": "source/compose.manager/include/UpdateCheck.php"
+    },
+    {
+      "en": "Unable to load attached registry credential for update check",
+      "zh": "无法加载附加的注册表凭据，无法检查更新",
+      "file": "source/compose.manager/include/UpdateCheck.php"
+    },
+    {
+      "en": "The attached credential is not a registry login.",
+      "zh": "附加的凭据不是注册表登录凭据。",
+      "file": "source/compose.manager/include/UpdateCheck.php"
+    },
+    {
+      "en": "Invalid operation identifier.",
+      "zh": "操作标识无效。",
+      "file": "source/compose.manager/include/UiOperation.php"
+    },
+    {
+      "en": "Unable to create operation receipt directory.",
+      "zh": "无法创建操作回执目录。",
+      "file": "source/compose.manager/include/UiOperation.php"
+    },
+    {
+      "en": "Operation receipt directory is not private.",
+      "zh": "操作回执目录未设为私有权限。",
+      "file": "source/compose.manager/include/UiOperation.php"
+    },
+    {
+      "en": "Unable to queue operation receipt.",
+      "zh": "无法将操作回执排队。",
+      "file": "source/compose.manager/include/UiOperation.php"
+    },
+    {
+      "en": "Unable to open operation housekeeping lock.",
+      "zh": "无法打开操作清理锁。",
+      "file": "source/compose.manager/include/UiOperation.php"
+    },
+    {
+      "en": "Unable to enumerate operation receipts.",
+      "zh": "无法枚举操作回执。",
+      "file": "source/compose.manager/include/UiOperation.php"
+    },
+    {
+      "en": "Unable to inspect operation receipt.",
+      "zh": "无法检查操作回执。",
+      "file": "source/compose.manager/include/UiOperation.php"
+    },
+    {
+      "en": "Unable to expire terminal output.",
+      "zh": "无法清理过期的终端输出。",
+      "file": "source/compose.manager/include/UiOperation.php"
+    },
+    {
+      "en": "Unable to expire operation receipt.",
+      "zh": "无法清理过期的操作回执。",
+      "file": "source/compose.manager/include/UiOperation.php"
+    },
+    {
+      "en": "Unable to record operation housekeeping.",
+      "zh": "无法记录操作清理。",
+      "file": "source/compose.manager/include/UiOperation.php"
+    },
+    {
+      "en": "Unable to record dispatch failure.",
+      "zh": "无法记录派发失败。",
+      "file": "source/compose.manager/include/UiOperation.php"
+    },
+    {
+      "en": "Invalid terminal readiness timeout.",
+      "zh": "终端就绪等待超时时间无效。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "ttyd socket ready: $socketPath",
+      "zh": "ttyd 套接字已就绪：$socketPath",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "ttyd socket timeout: $socketPath",
+      "zh": "ttyd 套接字等待超时：$socketPath",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Terminal session is unavailable.",
+      "zh": "终端会话不可用。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Terminal session receipt is invalid.",
+      "zh": "终端会话记录无效。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "The command has not started yet. Try again shortly.",
+      "zh": "命令尚未启动，请稍后重试。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to stop terminal command: ",
+      "zh": "无法停止终端命令：",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Invalid command process receipt.",
+      "zh": "命令进程记录无效。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "The command exited. Refresh its status.",
+      "zh": "命令已退出，请刷新其状态。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Terminal process identity changed; refusing to control it.",
+      "zh": "终端进程标识已变化；拒绝控制它。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "This command is not an attached log session.",
+      "zh": "此命令不是附着的日志会话。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "The command is still starting. Try detaching shortly.",
+      "zh": "命令仍在启动，请稍后尝试分离。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Compose has not advertised native detach yet. Keep the viewer open; this Compose version may not support it.",
+      "zh": "Compose 尚未显示原生分离功能。请保持查看器打开；此 Compose 版本可能不支持该功能。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to open detach lock.",
+      "zh": "无法打开分离锁。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Another detach request is in progress.",
+      "zh": "另一个分离请求正在进行。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "The owned terminal input is unavailable.",
+      "zh": "自有终端输入不可用。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to open owned terminal input.",
+      "zh": "无法打开自有终端输入。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to configure owned terminal input.",
+      "zh": "无法配置自有终端输入。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to record detach request.",
+      "zh": "无法记录分离请求。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to clear failed detach request.",
+      "zh": "无法清除失败的分离请求。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to send native detach. The command has not been stopped.",
+      "zh": "无法发送原生分离。命令未被停止。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to open managed terminal",
+      "zh": "无法打开受管终端",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to create terminal output log.",
+      "zh": "无法创建终端输出日志。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Skipping managed terminal execution in test mode: ",
+      "zh": "测试模式，跳过受管终端执行：",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to launch terminal command.",
+      "zh": "无法启动终端命令。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Terminal command exited before confirming startup. Check the server command prerequisites.",
+      "zh": "终端命令在确认启动前已退出，请检查服务器命令的前提条件。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "The command is still starting. Retrying the live connection.",
+      "zh": "命令仍在启动，正在重试实时连接。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to open viewer startup lock.",
+      "zh": "无法打开查看器启动锁。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Another live connection attempt is still in progress.",
+      "zh": "另一次实时连接尝试仍在进行。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Invalid viewer process receipt.",
+      "zh": "查看器进程记录无效。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to close previous viewer: ",
+      "zh": "无法关闭之前的查看器：",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Previous viewer is still closing. Retry shortly.",
+      "zh": "之前的查看器仍在关闭，请稍后重试。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "An unowned viewer socket already exists; refusing to replace it.",
+      "zh": "非自有的查看器套接字已存在；拒绝替换它。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to reset live connection acknowledgement.",
+      "zh": "无法重置实时连接确认。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to start the live output viewer.",
+      "zh": "无法启动实时输出查看器。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to save viewer process receipt.",
+      "zh": "无法保存查看器进程记录。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Invalid terminal output cursor.",
+      "zh": "终端输出游标无效。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Command output is unavailable.",
+      "zh": "命令输出不可用。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to lock command output.",
+      "zh": "无法锁定命令输出。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to inspect command output.",
+      "zh": "无法检查命令输出。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Invalid command output generation.",
+      "zh": "命令输出代次无效。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to seek command output.",
+      "zh": "无法定位命令输出。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Unable to read command output.",
+      "zh": "无法读取命令输出。",
+      "file": "source/compose.manager/include/TerminalSession.php"
+    },
+    {
+      "en": "Stack update check failed: ",
+      "zh": "栈更新检查失败：",
+      "file": "source/compose.manager/include/StackUpdateService.php"
+    },
+    {
+      "en": "Unable to open stack update status file.",
+      "zh": "无法打开栈更新状态文件。",
+      "file": "source/compose.manager/include/StackUpdateService.php"
+    },
+    {
+      "en": "Unable to lock stack update status file.",
+      "zh": "无法锁定栈更新状态文件。",
+      "file": "source/compose.manager/include/StackUpdateService.php"
+    },
+    {
+      "en": "Unable to read stack update status.",
+      "zh": "无法读取栈更新状态。",
+      "file": "source/compose.manager/include/StackUpdateService.php"
+    },
+    {
+      "en": "Explicitly clearing saved stack update status and check ownership.",
+      "zh": "正在明确清除已保存的栈更新状态和检查所有权。",
+      "file": "source/compose.manager/include/StackUpdateService.php"
+    },
+    {
+      "en": "Invalid saved stack update status.",
+      "zh": "已保存的栈更新状态无效。",
+      "file": "source/compose.manager/include/StackUpdateService.php"
+    },
+    {
+      "en": "Invalid saved update ownership.",
+      "zh": "已保存的更新所有权无效。",
+      "file": "source/compose.manager/include/StackUpdateService.php"
+    },
+    {
+      "en": "Invalid saved update generation.",
+      "zh": "已保存的更新代次无效。",
+      "file": "source/compose.manager/include/StackUpdateService.php"
+    },
+    {
+      "en": "Unable to save stack update status.",
+      "zh": "无法保存栈更新状态。",
+      "file": "source/compose.manager/include/StackUpdateService.php"
+    },
+    {
+      "en": "Target path is a directory.",
+      "zh": "目标路径是一个目录。",
+      "file": "source/compose.manager/include/StackSourceEditor.php"
+    },
+    {
+      "en": "Unable to read ",
+      "zh": "无法读取 ",
+      "file": "source/compose.manager/include/StackSourceEditor.php"
+    },
+    {
+      "en": "A valid loaded file revision is required. Reopen the editor.",
+      "zh": "需要有效的已加载文件版本。请重新打开编辑器。",
+      "file": "source/compose.manager/include/StackSourceEditor.php"
+    },
+    {
+      "en": "This file changed since it was loaded. Your edits have been retained. Copy them before reloading, then review and merge the current file.",
+      "zh": "此文件在加载后已更改。你的修改已保留。请在重新加载前复制这些修改，然后检查并合并当前文件。",
+      "file": "source/compose.manager/include/StackSourceEditor.php"
+    },
+    {
+      "en": "Unable to resolve source working directory.",
+      "zh": "无法解析源文件工作目录。",
+      "file": "source/compose.manager/include/StackSourceEditor.php"
+    },
+    {
+      "en": "Unable to resolve source path: too many symbolic links.",
+      "zh": "无法解析源文件路径：符号链接过多。",
+      "file": "source/compose.manager/include/StackSourceEditor.php"
+    },
+    {
+      "en": "Unable to create source edit lock directory.",
+      "zh": "无法创建源文件编辑锁目录。",
+      "file": "source/compose.manager/include/StackSourceEditor.php"
+    },
+    {
+      "en": "Unable to open source edit lock.",
+      "zh": "无法打开源文件编辑锁。",
+      "file": "source/compose.manager/include/StackSourceEditor.php"
+    },
+    {
+      "en": "Another editor is saving this file. Try again after it finishes.",
+      "zh": "另一个编辑器正在保存此文件。请在其完成后再试。",
+      "file": "source/compose.manager/include/StackSourceEditor.php"
+    },
+    {
+      "en": "Unable to save ",
+      "zh": "无法保存 ",
+      "file": "source/compose.manager/include/StackSourceEditor.php"
+    },
+    {
+      "en": "Unable to remove ",
+      "zh": "无法删除 ",
+      "file": "source/compose.manager/include/StackSourceEditor.php"
+    },
+    {
+      "en": "The save target is not a file: ",
+      "zh": "保存目标不是文件：",
+      "file": "source/compose.manager/include/StackSourceEditor.php"
+    },
+    {
+      "en": "Unable to restore source symlink ",
+      "zh": "无法恢复源文件符号链接 ",
+      "file": "source/compose.manager/include/StackSourceEditor.php"
+    },
+    {
+      "en": " Restoring the previous source failed: ",
+      "zh": " 恢复之前的源文件失败：",
+      "file": "source/compose.manager/include/StackSourceEditor.php"
+    },
+    {
+      "en": "Unable to create stack operation lock directory.",
+      "zh": "无法创建栈操作锁目录。",
+      "file": "source/compose.manager/include/StackMutationGuard.php"
+    },
+    {
+      "en": "Unable to open stack operation lock.",
+      "zh": "无法打开栈操作锁。",
+      "file": "source/compose.manager/include/StackMutationGuard.php"
+    },
+    {
+      "en": "Invalid stack mutation epoch.",
+      "zh": "栈变更 epoch 无效。",
+      "file": "source/compose.manager/include/StackMutationGuard.php"
+    },
+    {
+      "en": "Another operation is in progress. Try again when it has finished.",
+      "zh": "另一个操作正在进行，请等其完成后再试。",
+      "file": "source/compose.manager/include/StackMutationGuard.php"
+    },
+    {
+      "en": "Unable to save stack mutation epoch.",
+      "zh": "无法保存栈变更 epoch。",
+      "file": "source/compose.manager/include/StackMutationGuard.php"
+    },
+    {
+      "en": "Invalid stack operation project name.",
+      "zh": "栈操作项目名无效。",
+      "file": "source/compose.manager/include/StackMutationGuard.php"
+    },
+    {
+      "en": "Invalid terminal session identifier.",
+      "zh": "终端会话标识无效。",
+      "file": "source/compose.manager/include/ShowTtyd.php"
+    },
+    {
+      "en": "Saved command output",
+      "zh": "已保存的命令输出",
+      "file": "source/compose.manager/include/ShowTtyd.php"
+    },
+    {
+      "en": "Unable to read the shared-source warning preference.",
+      "zh": "无法读取共享源警告偏好设置。",
+      "file": "source/compose.manager/include/SharedStackSources.php"
+    },
+    {
+      "en": "Unable to inspect shared stack sources: ",
+      "zh": "无法检查共享栈源：",
+      "file": "source/compose.manager/include/SharedStackSources.php"
+    },
+    {
+      "en": "Compose project identity '{$identity->projectName}' for '$projectFolder' ({$identity->source})",
+      "zh": "栈 '$projectFolder' 的 Compose 项目标识为 '{$identity->projectName}'（{$identity->source}）",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Failed to lock project identity for '$this->projectFolder'",
+      "zh": "无法锁定 '$this->projectFolder' 的项目标识",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Docker could not be queried. Project identity was not changed.",
+      "zh": "无法查询 Docker，项目标识未更改。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Project identity '$choice' is not a candidate for '$this->projectFolder'",
+      "zh": "项目标识 '$choice' 不是 '$this->projectFolder' 的候选",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Another stack folder also claims this project identity.",
+      "zh": "另一个栈文件夹也声称拥有此项目标识。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Failed to persist project identity for '$this->projectFolder'",
+      "zh": "无法为 '$this->projectFolder' 持久化项目标识",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Could not lock Compose input registration.",
+      "zh": "无法锁定 Compose 输入登记。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Project identity changed while registering the Compose input.",
+      "zh": "登记 Compose 输入期间项目标识已更改。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Compose input registration receipt is unavailable or invalid.",
+      "zh": "Compose 输入登记凭证不可用或无效。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Cannot register an unavailable Compose input.",
+      "zh": "无法登记不可用的 Compose 输入。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Could not save Compose input registration.",
+      "zh": "无法保存 Compose 输入登记。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Docker could not be queried. The saved project identity has not been verified.",
+      "zh": "无法查询 Docker，已保存的项目标识尚未验证。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Another stack folder also claims this project name. Review the duplicate stack metadata before changing identities.",
+      "zh": "另一个栈文件夹也声称拥有此项目名。更改标识前请先核查重复的栈元数据。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Docker resources for '$owner' reference a different Compose directory. Review ownership before changing the saved identity.",
+      "zh": "'$owner' 的 Docker 资源指向不同的 Compose 目录。更改已保存的标识前请先核查归属。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "The saved project name '$this->projectName' owns no Docker resources, but ",
+      "zh": "已保存的项目名 '$this->projectName' 不拥有任何 Docker 资源，但 ",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "'{$owners[0]}' does. Choose the existing runtime identity before running any action.",
+      "zh": "'{$owners[0]}' 拥有。请先选择现有的运行时标识，再执行任何操作。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Multiple candidate project names own Docker resources. Review ownership before changing the saved identity.",
+      "zh": "多个候选项目名拥有 Docker 资源。更改已保存的标识前请先核查归属。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "No Docker resources were found for the candidate project names. The saved identity is unchanged, but cannot be verified against runtime evidence.",
+      "zh": "未找到候选项目名的 Docker 资源。已保存的标识未更改，但无法用运行时证据验证。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "The saved project name matches the available Docker resource evidence.",
+      "zh": "已保存的项目名与现有的 Docker 资源证据一致。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Multiple candidate project names own live Docker resources. ",
+      "zh": "多个候选项目名拥有正在运行的 Docker 资源。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "The saved project identity is invalid. Choose a valid project identity before running any action.",
+      "zh": "已保存的项目标识无效。请先选择有效的项目标识，再执行任何操作。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "The saved project name '$this->projectName' owns no Docker resources, but another candidate does. ",
+      "zh": "已保存的项目名 '$this->projectName' 不拥有任何 Docker 资源，但另一个候选项目名拥有。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Choose the existing runtime identity before running any action.",
+      "zh": "请先选择现有的运行时标识，再执行任何操作。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Another stack folder also claims project '$this->projectName'. Resolve the duplicate stack metadata before running any action.",
+      "zh": "另一个栈文件夹也声称拥有项目 '$this->projectName'。请先解决重复的栈元数据，再执行任何操作。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Matching Docker resources reference a different Compose directory. Confirm ownership before choosing a project identity.",
+      "zh": "匹配的 Docker 资源指向不同的 Compose 目录。请先确认归属，再选择项目标识。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "The project identity could not be saved. Actions are blocked until stack metadata is writable.",
+      "zh": "项目标识无法保存。在栈元数据可写之前，操作会被阻止。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Could not lock migrated Compose file metadata.",
+      "zh": "无法锁定已迁移 Compose 文件的元数据。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Project identity changed while resolving migrated Compose files.",
+      "zh": "解析已迁移 Compose 文件期间项目标识已更改。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Docker could not be queried to verify historical Compose file order.",
+      "zh": "无法查询 Docker 以验证历史 Compose 文件顺序。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Runtime Compose directory conflicts with the imported stack.",
+      "zh": "运行时 Compose 目录与导入的栈冲突。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Conflicting runtime Compose file lists. Resolve historical inputs before running any action.",
+      "zh": "运行时 Compose 文件列表冲突。请先解决历史输入，再执行任何操作。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Historical Compose file order cannot be verified for this imported stack.",
+      "zh": "无法验证该导入栈的历史 Compose 文件顺序。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Could not save migrated Compose file order.",
+      "zh": "无法保存已迁移 Compose 文件的顺序。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Migrated Compose file list is invalid.",
+      "zh": "已迁移的 Compose 文件列表无效。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Migrated Compose input is unavailable. Restore the original file before running any action.",
+      "zh": "已迁移的 Compose 输入不可用。请先恢复原文件，再执行任何操作。",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Failed to lock project identity registry",
+      "zh": "无法锁定项目标识注册表",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "Failed to initialize project identity",
+      "zh": "无法初始化项目标识",
+      "file": "source/compose.manager/include/ProjectIdentity.php"
+    },
+    {
+      "en": "No valid stack list specified.",
+      "zh": "未指定有效的栈列表。",
+      "file": "source/compose.manager/include/PendingRechecks.php"
+    },
+    {
+      "en": "A stack operation is in progress.",
+      "zh": "有栈操作正在进行。",
+      "file": "source/compose.manager/include/PendingRechecks.php"
+    },
+    {
+      "en": "Recheck tokens are required.",
+      "zh": "需要重新检查令牌。",
+      "file": "source/compose.manager/include/PendingRechecks.php"
+    },
+    {
+      "en": "Invalid or missing recheck token.",
+      "zh": "重新检查令牌无效或缺失。",
+      "file": "source/compose.manager/include/PendingRechecks.php"
+    },
+    {
+      "en": "Unable to open pending recheck initialization lock.",
+      "zh": "无法打开待定重新检查初始化锁。",
+      "file": "source/compose.manager/include/PendingRechecks.php"
+    },
+    {
+      "en": "Unable to lock pending recheck initialization.",
+      "zh": "无法锁定待定重新检查初始化。",
+      "file": "source/compose.manager/include/PendingRechecks.php"
+    },
+    {
+      "en": "Unable to open pending rechecks.",
+      "zh": "无法打开待定重新检查。",
+      "file": "source/compose.manager/include/PendingRechecks.php"
+    },
+    {
+      "en": "Unable to lock pending rechecks.",
+      "zh": "无法锁定待定重新检查。",
+      "file": "source/compose.manager/include/PendingRechecks.php"
+    },
+    {
+      "en": "Unable to read pending rechecks.",
+      "zh": "无法读取待定重新检查。",
+      "file": "source/compose.manager/include/PendingRechecks.php"
+    },
+    {
+      "en": "Invalid pending rechecks.",
+      "zh": "待定重新检查数据无效。",
+      "file": "source/compose.manager/include/PendingRechecks.php"
+    },
+    {
+      "en": "Invalid pending recheck entry.",
+      "zh": "待定重新检查条目无效。",
+      "file": "source/compose.manager/include/PendingRechecks.php"
+    },
+    {
+      "en": "Unable to save pending rechecks.",
+      "zh": "无法保存待定重新检查。",
+      "file": "source/compose.manager/include/PendingRechecks.php"
+    },
+    {
+      "en": "Blocked '$action' for '{$stackInfo->projectFolder}': compose project identity is unresolved",
+      "zh": "已阻止对 '{$stackInfo->projectFolder}' 执行 '$action'：compose 项目标识尚未确定",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": "Cannot build Compose command",
+      "zh": "无法构建 Compose 命令",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": "There is no such stack.",
+      "zh": "没有该栈。",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": "'{$stack->projectFolder}' is not a git stack.",
+      "zh": "'{$stack->projectFolder}' 不是 Git 栈。",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": "Skipping '{$stackInfo->projectFolder}' during multi-compose action: compose project identity is unresolved",
+      "zh": "在多 compose 操作中跳过 '{$stackInfo->projectFolder}'：compose 项目标识尚未确定",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": "Skipping stack with invalid Compose inputs",
+      "zh": "跳过 Compose 输入无效的栈",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": "Starting",
+      "zh": "启动",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": "Stopping",
+      "zh": "停止",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": "Updating",
+      "zh": "更新",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": "! Skipped ",
+      "zh": "! 已跳过 ",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": "echo \\\"! Skipped ",
+      "zh": "echo \\\"! 已跳过 ",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": ": compose project identity is unresolved\\\"\\n",
+      "zh": "：compose 项目标识尚未确定\\\"\\n",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": "  echo \\\"X Stack ",
+      "zh": "  echo \\\"X 栈 ",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": " (exit code: \\$rc)\\\"\\n",
+      "zh": "失败（退出码：\\$rc）\\\"\\n",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": "echo \\\"=== All operations complete ===\\\"\\n",
+      "zh": "echo \\\"=== 所有操作已完成 ===\\\"\\n",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": "Multi-stack script created: ",
+      "zh": "已创建多栈脚本：",
+      "file": "source/compose.manager/include/Helpers.php"
+    },
+    {
+      "en": "The clone at {$settings->cloneDir} was made, and the stack folder $stackDir was",
+      "zh": "克隆已创建于 {$settings->cloneDir}，但栈文件夹 {$stackDir} 只",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "The clone at {$settings->cloneDir} was made, but the stack was not.",
+      "zh": "克隆已创建于 {$settings->cloneDir}，但栈没有创建成功。",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "Created stack '{$stack->projectFolder}'. It is not deployed yet.",
+      "zh": "已创建栈 '{$stack->projectFolder}'，尚未部署。",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "Cloning $url ($branch) into {$settings->cloneDir}...",
+      "zh": "正在将 {$url}（{$branch}）克隆到 {$settings->cloneDir}...",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "Could not create $backupDir. The clone at {$settings->cloneDir} was made; nothing else changed.",
+      "zh": "无法创建 {$backupDir}。克隆已创建于 {$settings->cloneDir}；其他内容未改动。",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "the clone at {$settings->cloneDir} was made.",
+      "zh": "克隆已创建于 {$settings->cloneDir}。",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "Moved the old ",
+      "zh": "已将旧的 ",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": " $backupDir back into it. The clone at {$settings->cloneDir} was made.",
+      "zh": "{$backupDir} 中的文件复制回去。克隆已创建于 {$settings->cloneDir}。",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "'. Nothing was changed.",
+      "zh": "'。未做任何改动。",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "Checking that {$changed->url} can be reached with the new setting...",
+      "zh": "正在检查能否用新设置访问 {$changed->url}...",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "Its old deploy key '",
+      "zh": "它原来的部署密钥 '",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "A deploy that changes anything in the folder of '$folder' recreates every container of the stack.",
+      "zh": "改动 '$folder' 文件夹内任何内容的部署会重建该栈的所有容器。",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "A deploy of '$folder' recreates only the containers whose compose definition changed.",
+      "zh": "'$folder' 的部署只会重建 compose 定义已改动的容器。",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "Git credentials: ",
+      "zh": "Git 凭据：",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "Cloning {$settings->url} ({$settings->branch})...",
+      "zh": "正在克隆 {$settings->url}（{$settings->branch}）...",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "The deployed commit ",
+      "zh": "已部署的提交 ",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "There is no stack folder named exactly '$folder' in {$this->composeRoot}.",
+      "zh": "在 {$this->composeRoot} 中没有名称完全为 '$folder' 的栈文件夹。",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "Another operation is in progress for '{$stack->projectFolder}'. Try again when it has finished.",
+      "zh": "'{$stack->projectFolder}' 正在进行另一个操作。请在其完成后再试。",
+      "file": "source/compose.manager/include/GitStackManager.php"
+    },
+    {
+      "en": "Unable to purge container metadata: ",
+      "zh": "无法清除容器元数据：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to purge saved stack update status: ",
+      "zh": "无法清除已保存的栈更新状态：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to purge pending stack recheck: ",
+      "zh": "无法清除待定的栈重新检查：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Container metadata unavailable for update check: ",
+      "zh": "更新检查时容器元数据不可用：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to save container metadata after update check: ",
+      "zh": "更新检查后无法保存容器元数据：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to load container metadata: ",
+      "zh": "无法加载容器元数据：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "cannot be empty",
+      "zh": "栈名称不能为空",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Could not create a unique folder for this stack.",
+      "zh": "无法为该栈创建唯一的目录。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Invalid compose root",
+      "zh": "无效的 Compose 根目录",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Stack not specified.",
+      "zh": "未指定栈。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Path: ",
+      "zh": "路径：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Invalid warning preference.",
+      "zh": "无效的警告偏好设置。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Shared-source warning failed: ",
+      "zh": "共享源警告处理失败：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to resolve override path.",
+      "zh": "无法解析覆盖文件路径。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Stack identity changed. Reload the editor.",
+      "zh": "栈标识已更改，请重新加载编辑器。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "compose file",
+      "zh": "compose 文件",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": ".env file",
+      "zh": ".env 文件",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "override file",
+      "zh": "覆盖文件",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to resolve ",
+      "zh": "无法解析",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": " path.",
+      "zh": "路径。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to resolve Labels Compose source.",
+      "zh": "无法解析 Labels Compose 源。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Review shared source files before saving.",
+      "zh": "保存前请检查共享的源文件。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to read the created template.",
+      "zh": "无法读取已创建的模板。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to save stack source: ",
+      "zh": "无法保存栈源文件：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Cleared plugin icon cache",
+      "zh": "已清除插件图标缓存",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Invalid projects payload",
+      "zh": "无效的项目数据",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Failed to save stack order",
+      "zh": "保存栈顺序失败",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to clear saved stack update status: ",
+      "zh": "无法清除已保存的栈更新状态：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to clear container metadata: ",
+      "zh": "无法清除容器元数据：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Update cache cleared",
+      "zh": "更新缓存已清除",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to save environment source: ",
+      "zh": "无法保存环境源文件：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to list credentials",
+      "zh": "无法列出凭据",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to save credential",
+      "zh": "无法保存凭据",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Deleted credential",
+      "zh": "已删除凭据",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Credential not found.",
+      "zh": "未找到该凭据。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to delete credential.",
+      "zh": "无法删除凭据。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to test credential.",
+      "zh": "无法测试凭据。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to load stack.",
+      "zh": "无法加载栈。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Stack identity changed. Reload settings.",
+      "zh": "栈标识已更改，请重新加载设置。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to update stack credential: ",
+      "zh": "无法更新栈凭据：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to copy the external Compose file into the project.",
+      "zh": "无法将外部 Compose 文件复制到项目中。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Settings saved",
+      "zh": "设置已保存",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to save stack settings: ",
+      "zh": "无法保存栈设置：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to enumerate Compose containers for Docker filtering: ",
+      "zh": "无法枚举用于 Docker 过滤的 Compose 容器：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to reserve container metadata: ",
+      "zh": "无法预留容器元数据：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to read saved container updates: ",
+      "zh": "无法读取已保存的容器更新状态：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to save container metadata: ",
+      "zh": "无法保存容器元数据：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Invalid action.",
+      "zh": "无效的操作。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Container action failed: ",
+      "zh": "容器操作失败：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Starting update check for all stacks",
+      "zh": "开始检查所有栈的更新",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Completed: $totalStacks stacks checked, $updatesFound with updates, $failedStacks failed",
+      "zh": "已完成：共检查 $totalStacks 个栈，其中 $updatesFound 个有更新，$failedStacks 个失败",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to read saved stack update status: ",
+      "zh": "无法读取已保存的栈更新状态：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to control terminal session",
+      "zh": "无法控制终端会话",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Operation receipt is unavailable.",
+      "zh": "操作回执不可用。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Operation receipt is invalid.",
+      "zh": "操作回执无效。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to read UI operation receipt",
+      "zh": "无法读取 UI 操作回执",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Pending recheck request failed: ",
+      "zh": "待定重新检查请求失败：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unknown error",
+      "zh": "未知错误",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": " with ",
+      "zh": "，已选择 ",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": " stacks selected",
+      "zh": " 个栈",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Restore FAILED: ",
+      "zh": "恢复失败：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Restore errors: ",
+      "zh": "恢复错误：",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Backup deleted.",
+      "zh": "备份已删除。",
+      "file": "source/compose.manager/include/Exec.php"
+    },
+    {
+      "en": "Unable to open container metadata initialization lock.",
+      "zh": "无法打开容器元数据初始化锁。",
+      "file": "source/compose.manager/include/ContainerMetadataCache.php"
+    },
+    {
+      "en": "Unable to lock container metadata initialization.",
+      "zh": "无法锁定容器元数据初始化。",
+      "file": "source/compose.manager/include/ContainerMetadataCache.php"
+    },
+    {
+      "en": "Unable to open container metadata.",
+      "zh": "无法打开容器元数据。",
+      "file": "source/compose.manager/include/ContainerMetadataCache.php"
+    },
+    {
+      "en": "Unable to lock container metadata.",
+      "zh": "无法锁定容器元数据。",
+      "file": "source/compose.manager/include/ContainerMetadataCache.php"
+    },
+    {
+      "en": "Unable to read container metadata.",
+      "zh": "无法读取容器元数据。",
+      "file": "source/compose.manager/include/ContainerMetadataCache.php"
+    },
+    {
+      "en": "Invalid container metadata.",
+      "zh": "容器元数据无效。",
+      "file": "source/compose.manager/include/ContainerMetadataCache.php"
+    },
+    {
+      "en": "Invalid container metadata ownership.",
+      "zh": "容器元数据归属信息无效。",
+      "file": "source/compose.manager/include/ContainerMetadataCache.php"
+    },
+    {
+      "en": "Invalid container metadata generation.",
+      "zh": "容器元数据代次无效。",
+      "file": "source/compose.manager/include/ContainerMetadataCache.php"
+    },
+    {
+      "en": "Invalid container metadata project.",
+      "zh": "容器元数据中的项目无效。",
+      "file": "source/compose.manager/include/ContainerMetadataCache.php"
+    },
+    {
+      "en": "Invalid container metadata service.",
+      "zh": "容器元数据中的服务无效。",
+      "file": "source/compose.manager/include/ContainerMetadataCache.php"
+    },
+    {
+      "en": "Resetting corrupt container metadata cache: ",
+      "zh": "正在重置损坏的容器元数据缓存：",
+      "file": "source/compose.manager/include/ContainerMetadataCache.php"
+    },
+    {
+      "en": "Unable to save container metadata.",
+      "zh": "无法保存容器元数据。",
+      "file": "source/compose.manager/include/ContainerMetadataCache.php"
+    },
+    {
+      "en": "Docker returned invalid container identity.",
+      "zh": "Docker 返回的容器标识无效。",
+      "file": "source/compose.manager/include/ContainerActions.php"
+    },
+    {
+      "en": "Invalid container or action.",
+      "zh": "容器或操作无效。",
+      "file": "source/compose.manager/include/ContainerActions.php"
+    },
+    {
+      "en": "Container identity changed. Refresh and try again.",
+      "zh": "容器标识已变更，请刷新后重试。",
+      "file": "source/compose.manager/include/ContainerActions.php"
+    },
+    {
+      "en": "Expand all stacks",
+      "zh": "展开所有栈",
+      "file": "source/compose.manager/include/ComposeManager.php"
+    },
+    {
+      "en": "Add New Stack",
+      "zh": "新增栈",
+      "file": "source/compose.manager/include/ComposeManager.php"
+    },
+    {
+      "en": "Start All",
+      "zh": "全部启动",
+      "file": "source/compose.manager/include/ComposeManager.php"
+    },
+    {
+      "en": "Stop All",
+      "zh": "全部停止",
+      "file": "source/compose.manager/include/ComposeManager.php"
+    },
+    {
+      "en": "Update All",
+      "zh": "全部更新",
+      "file": "source/compose.manager/include/ComposeManager.php"
+    },
+    {
+      "en": "When enabled, only stacks with Autostart enabled will be affected",
+      "zh": "启用后仅影响启用了自动启动的栈",
+      "file": "source/compose.manager/include/ComposeManager.php"
+    },
+    {
+      "en": "Settings",
+      "zh": "设置",
+      "file": "source/compose.manager/include/ComposeManager.php"
+    },
+    {
+      "en": "Close editor modal",
+      "zh": "关闭编辑器",
+      "file": "source/compose.manager/include/ComposeManager.php"
+    },
+    {
+      "en": "Enter stack name",
+      "zh": "请输入栈名称",
+      "file": "source/compose.manager/include/ComposeManager.php"
+    },
+    {
+      "en": "Enter description for this stack",
+      "zh": "输入该栈的描述",
+      "file": "source/compose.manager/include/ComposeManager.php"
+    },
+    {
+      "en": "Leave empty for all services",
+      "zh": "留空表示所有服务",
+      "file": "source/compose.manager/include/ComposeManager.php"
+    },
+    {
+      "en": "stopped",
+      "zh": "已停止",
+      "file": "source/compose.manager/include/ComposeList.php"
+    },
+    {
+      "en": " <i class='fa fa-warning orange-text' title='External compose path is invalid or unavailable: $invalidIndirectPathHtml'></i>",
+      "zh": " <i class='fa fa-warning orange-text' title='外部 compose 路径无效或不可用：$invalidIndirectPathHtml'></i>",
+      "file": "source/compose.manager/include/ComposeList.php"
+    },
+    {
+      "en": "'>git settings cannot be read</span>",
+      "zh": "'>无法读取 Git 设置</span>",
+      "file": "source/compose.manager/include/ComposeList.php"
+    },
+    {
+      "en": "<span title='Deployed commit ",
+      "zh": "<span title='已部署提交 ",
+      "file": "source/compose.manager/include/ComposeList.php"
+    },
+    {
+      "en": " <span class='orange-text' title='A newer commit on the branch changes this stack.'>behind</span>",
+      "zh": " <span class='orange-text' title='分支上有更新的提交会改动该栈。'>落后</span>",
+      "file": "source/compose.manager/include/ComposeList.php"
+    },
+    {
+      "en": "The deploy of commit ",
+      "zh": "提交 ",
+      "file": "source/compose.manager/include/ComposeList.php"
+    },
+    {
+      "en": "'>failed</span>",
+      "zh": "'>失败</span>",
+      "file": "source/compose.manager/include/ComposeList.php"
+    },
+    {
+      "en": "The automatic deploy of commit ",
+      "zh": "提交 ",
+      "file": "source/compose.manager/include/ComposeList.php"
+    },
+    {
+      "en": "<span class='grey-text' style='white-space:nowrap;cursor:default;' title='Click Check for Updates to check'><i class='fa fa-question-circle fa-fw'></i> unchecked</span>",
+      "zh": "<span class='grey-text' style='white-space:nowrap;cursor:default;' title='点击「检查更新」进行查询'><i class='fa fa-question-circle fa-fw'></i>未检查</span>",
+      "file": "source/compose.manager/include/ComposeList.php"
+    },
+    {
+      "en": "n/a",
+      "zh": "不适用",
+      "file": "source/compose.manager/include/ComposeList.php"
+    },
+    {
+      "en": "<div class='orange-text' style='margin-bottom:4px;font-size:0.85em;'><i class='fa fa-warning'></i> External compose path unavailable, using local stack path.</div>",
+      "zh": "<div class='orange-text' style='margin-bottom:4px;font-size:0.85em;'><i class='fa fa-warning'></i> 外部 compose 路径不可用，已改用本地栈路径。</div>",
+      "file": "source/compose.manager/include/ComposeList.php"
+    },
+    {
+      "en": "<tr><td colspan='14' style='text-align:center;padding:20px;color:var(--alt-text-color);'>No Docker Compose stacks found. Click 'Add New Stack' to create one.</td></tr>",
+      "zh": "<tr><td colspan='14' style='text-align:center;padding:20px;color:var(--alt-text-color);'>未找到任何 Docker Compose 栈。点击“新增栈”创建一个。</td></tr>",
+      "file": "source/compose.manager/include/ComposeList.php"
+    },
+    {
+      "en": "Deferred scheduled auto-update: ",
+      "zh": "已推迟计划自动更新：",
+      "file": "source/compose.manager/include/AutoUpdateRunner.php"
+    },
+    {
+      "en": "Skipped scheduled auto-update for '{$stackInfo->projectFolder}': compose project identity is unresolved",
+      "zh": "已跳过 '{$stackInfo->projectFolder}' 的计划自动更新：compose 项目标识尚未确定",
+      "file": "source/compose.manager/include/AutoUpdateRunner.php"
+    },
+    {
+      "en": "Rejected invalid path: ",
+      "zh": "已拒绝无效路径：",
+      "file": "source/compose.manager/include/AutoUpdate.php"
+    },
+    {
+      "en": "Blocked manual auto-update: ",
+      "zh": "已阻止手动自动更新：",
+      "file": "source/compose.manager/include/AutoUpdate.php"
+    },
+    {
+      "en": "Blocked manual auto-update for '{$stackInfo->projectFolder}': compose project identity is unresolved",
+      "zh": "已阻止 '{$stackInfo->projectFolder}' 的手动自动更新：compose 项目标识尚未确定",
+      "file": "source/compose.manager/include/AutoUpdate.php"
+    },
+    {
+      "en": "The command exited with code $this->exitCode.",
+      "zh": "命令以代码 {$this->exitCode} 退出。",
+      "file": "source/compose.manager/include/ProcessRunner.php"
+    },
+    {
+      "en": "behind ",
+      "zh": "落后于 ",
+      "file": "source/compose.manager/include/GitScheduledCheck.php"
+    },
+    {
+      "en": "up to date with ",
+      "zh": "已是最新，基于 ",
+      "file": "source/compose.manager/include/GitScheduledCheck.php"
+    },
+    {
+      "en": "Commit $short on {$settings->branch} changes '$name'. Deploy it with Pull and Redeploy, or compose-git deploy $name.",
+      "zh": "分支 {$settings->branch} 上的提交 $short 改动了 '$name'。请使用“拉取并重新部署”，或执行 compose-git deploy $name 来部署。",
+      "file": "source/compose.manager/include/GitScheduledCheck.php"
+    },
+    {
+      "en": "Commit $short on {$settings->branch} was not deployed: the deploy of ",
+      "zh": "分支 {$settings->branch} 上的提交 $short 未部署：",
+      "file": "source/compose.manager/include/GitScheduledCheck.php"
+    },
+    {
+      "en": "Commit $short on {$settings->branch} was not deployed: files in the clone of '$name' were changed by hand (",
+      "zh": "分支 {$settings->branch} 上的提交 $short 未部署：'$name' 克隆中的文件被手工修改（",
+      "file": "source/compose.manager/include/GitScheduledCheck.php"
+    },
+    {
+      "en": "Commit $short on {$settings->branch} was not deployed: '$name' is not running. Deploy it with Pull and ",
+      "zh": "分支 {$settings->branch} 上的提交 $short 未部署：'$name' 未运行。请使用“拉取并",
+      "file": "source/compose.manager/include/GitScheduledCheck.php"
+    },
+    {
+      "en": "GitHub sign-in started for new credential",
+      "zh": "GitHub 登录已开始，用于新建凭据",
+      "file": "source/compose.manager/include/GitHubDeviceAuth.php"
+    },
+    {
+      "en": "GitHub sign-in ",
+      "zh": "GitHub 登录",
+      "file": "source/compose.manager/include/GitHubDeviceAuth.php"
+    },
+    {
+      "en": "renewed",
+      "zh": "已续期",
+      "file": "source/compose.manager/include/GitHubDeviceAuth.php"
+    },
+    {
+      "en": "created",
+      "zh": "已新建",
+      "file": "source/compose.manager/include/GitHubDeviceAuth.php"
+    },
+    {
+      "en": ". Add them to the .env file (an empty value must be written as NAME=).",
+      "zh": "。请将它们添加到 .env 文件中（空值必须写成 NAME=）。",
+      "file": "source/compose.manager/include/GitDeployCheck.php"
+    },
+    {
+      "en": "its share",
+      "zh": "其共享目录",
+      "file": "source/compose.manager/include/GitDeployCheck.php"
+    },
+    {
+      "en": ". ",
+      "zh": " 也不存在。",
+      "file": "source/compose.manager/include/GitDeployCheck.php"
+    },
+    {
+      "en": "The deploy of ",
+      "zh": "提交 ",
+      "file": "source/compose.manager/include/GitDeploy.php"
+    },
+    {
+      "en": "Could not read the clone\\'s local changes (",
+      "zh": "无法读取克隆的本地改动（",
+      "file": "source/compose.manager/include/GitDeploy.php"
+    },
+    {
+      "en": "{$settings->composePath} does not exist at commit ",
+      "zh": "{$settings->composePath} 在提交 ",
+      "file": "source/compose.manager/include/GitDeploy.php"
+    },
+    {
+      "en": "The clone has ",
+      "zh": "克隆包含 ",
+      "file": "source/compose.manager/include/GitDeploy.php"
+    },
+    {
+      "en": "The compose configuration of ",
+      "zh": "提交 ",
+      "file": "source/compose.manager/include/GitDeploy.php"
+    },
+    {
+      "en": "The commit ",
+      "zh": "提交 ",
+      "file": "source/compose.manager/include/GitDeploy.php"
+    },
+    {
+      "en": "No compose file was found for the stack in {$this->stackDir}.",
+      "zh": "在 {$this->stackDir} 中找不到该栈的 compose 文件。",
+      "file": "source/compose.manager/include/GitDeploy.php"
+    },
+    {
+      "en": "The compose file {$settings->composeFileInClone()} was not found.",
+      "zh": "找不到 compose 文件 {$settings->composeFileInClone()}。",
+      "file": "source/compose.manager/include/GitDeploy.php"
+    },
+    {
+      "en": "{$this->stackDir} is not a git stack (it has no git.json).",
+      "zh": "{$this->stackDir} 不是 Git 栈（缺少 git.json）。",
+      "file": "source/compose.manager/include/GitDeploy.php"
+    },
+    {
+      "en": "The clone is at ",
+      "zh": "克隆当前位于 ",
+      "file": "source/compose.manager/include/GitDeploy.php"
+    },
+    {
+      "en": "{$clone->settings()->branch}, so nothing was deployed. Clone it again with compose-git reclone.",
+      "zh": "{$clone->settings()->branch} 没有共同历史，因此未执行部署。请用 compose-git reclone 重新克隆。",
+      "file": "source/compose.manager/include/GitDeploy.php"
+    },
+    {
+      "en": "{$settings->composePath} leads outside the repository (through a symlink), so it was not used.",
+      "zh": "{$settings->composePath} 通过符号链接指向仓库之外，因此未被使用。",
+      "file": "source/compose.manager/include/GitDeploy.php"
+    },
+    {
+      "en": "Containers",
+      "zh": "容器",
+      "file": "source/compose.manager/include/ColumnLayout.php"
+    },
+    {
+      "en": "Uptime",
+      "zh": "运行时长",
+      "file": "source/compose.manager/include/ColumnLayout.php"
+    },
+    {
+      "en": "Health",
+      "zh": "健康",
+      "file": "source/compose.manager/include/ColumnLayout.php"
+    },
+    {
+      "en": "Memory",
+      "zh": "内存",
+      "file": "source/compose.manager/include/ColumnLayout.php"
+    },
+    {
+      "en": "Net I/O",
+      "zh": "网络 I/O",
+      "file": "source/compose.manager/include/ColumnLayout.php"
+    },
+    {
+      "en": "Disk I/O",
+      "zh": "磁盘 I/O",
+      "file": "source/compose.manager/include/ColumnLayout.php"
+    },
+    {
+      "en": "Description",
+      "zh": "描述",
+      "file": "source/compose.manager/include/ColumnLayout.php"
+    },
+    {
+      "en": "Path",
+      "zh": "路径",
+      "file": "source/compose.manager/include/ColumnLayout.php"
+    },
+    {
+      "en": "CPU %",
+      "zh": "CPU 占用",
+      "file": "source/compose.manager/include/ColumnLayout.php"
+    },
+    {
+      "en": "Network I/O",
+      "zh": "网络 I/O",
+      "file": "source/compose.manager/include/ColumnLayout.php"
+    },
+    {
+      "en": "Source",
+      "zh": "来源",
+      "file": "source/compose.manager/include/ColumnLayout.php"
+    },
+    {
+      "en": "Tag",
+      "zh": "标签",
+      "file": "source/compose.manager/include/ColumnLayout.php"
+    },
+    {
+      "en": "Network",
+      "zh": "网络",
+      "file": "source/compose.manager/include/ColumnLayout.php"
+    },
+    {
+      "en": "Container Port",
+      "zh": "容器端口",
+      "file": "source/compose.manager/include/ColumnLayout.php"
+    },
+    {
+      "en": "Backup created successfully.",
+      "zh": "备份创建成功。",
+      "file": "source/compose.manager/include/BackupFunctions.php"
+    },
+    {
+      "en": "Archive not found: ",
+      "zh": "未找到归档：",
+      "file": "source/compose.manager/include/BackupFunctions.php"
     }
   ]
 }

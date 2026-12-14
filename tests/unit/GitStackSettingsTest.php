@@ -81,28 +81,28 @@ final class GitStackSettingsTest extends TestCase
     public static function badUrls(): array
     {
         return [
-            'empty' => ['', 'empty'],
+            'empty' => ['', '为空'],
             'plain http' => ['http://github.com/owner/repo.git', 'https://'],
             'upper case scheme, which git refuses' => ['HTTPS://github.com/owner/repo.git', 'https://'],
-            'ssh without a user' => ['ssh://github.com/owner/repo.git', 'ssh repository address is not valid'],
-            'ssh host starting with a dash' => ['ssh://git@-oProxyCommand=x/repo.git', 'ssh repository address is not valid'],
-            'ssh user starting with a dash' => ['-oProxyCommand=x@github.com:repo.git', 'ssh repository address is not valid'],
-            'ssh port too large' => ['ssh://git@github.com:99999/owner/repo.git', 'ssh repository address is not valid'],
-            'ssh password' => ['ssh://git:secret@github.com/owner/repo.git', 'ssh repository address is not valid'],
-            'ssh path traversal' => ['git@github.com:../../etc/passwd', 'ssh repository address is not valid'],
-            'ssh path starting with a dash' => ['git@github.com:-repo.git', 'ssh repository address is not valid'],
+            'ssh without a user' => ['ssh://github.com/owner/repo.git', 'SSH 仓库地址无效'],
+            'ssh host starting with a dash' => ['ssh://git@-oProxyCommand=x/repo.git', 'SSH 仓库地址无效'],
+            'ssh user starting with a dash' => ['-oProxyCommand=x@github.com:repo.git', 'SSH 仓库地址无效'],
+            'ssh port too large' => ['ssh://git@github.com:99999/owner/repo.git', 'SSH 仓库地址无效'],
+            'ssh password' => ['ssh://git:secret@github.com/owner/repo.git', 'SSH 仓库地址无效'],
+            'ssh path traversal' => ['git@github.com:../../etc/passwd', 'SSH 仓库地址无效'],
+            'ssh path starting with a dash' => ['git@github.com:-repo.git', 'SSH 仓库地址无效'],
             'file url' => ['file:///mnt/user/repo.git', 'https://'],
-            'ext transport' => ['ext::sh -c touch% /tmp/x', 'spaces'],
+            'ext transport' => ['ext::sh -c touch% /tmp/x', '不能包含空格'],
             'ext transport without spaces' => ['ext::sh', 'https://'],
-            'leading dash' => ['--upload-pack=touch /tmp/x', 'spaces'],
+            'leading dash' => ['--upload-pack=touch /tmp/x', '不能包含空格'],
             'leading dash no space' => ['-uhttps://x/y', 'https://'],
-            'token in url' => ['https://user:ghp_secret@github.com/owner/repo.git', 'password'],
-            'user in url' => ['https://user@github.com/owner/repo.git', 'user name'],
+            'token in url' => ['https://user:ghp_secret@github.com/owner/repo.git', '密码'],
+            'user in url' => ['https://user@github.com/owner/repo.git', '用户名'],
             'query' => ['https://github.com/owner/repo.git?x=1', '?'],
-            'no path' => ['https://github.com', 'no repository path'],
-            'bad host' => ['https://-evil.com/repo.git', 'host'],
-            'space' => ['https://github.com/owner/my repo.git', 'spaces'],
-            'newline' => ["https://github.com/owner/repo.git\n", 'spaces'],
+            'no path' => ['https://github.com', '缺少仓库路径'],
+            'bad host' => ['https://-evil.com/repo.git', '主机名无效'],
+            'space' => ['https://github.com/owner/my repo.git', '不能包含空格'],
+            'newline' => ["https://github.com/owner/repo.git\n", '不能包含空格'],
             'relative path' => ['repos/stacks.git', 'https://'],
             'local outside mnt' => ['/boot/repos/stacks.git', '必须位于'],
             'local traversal' => [COMPOSE_GIT_MNT_DIR . '/user/../../etc', "'..'"],
@@ -297,7 +297,7 @@ final class GitStackSettingsTest extends TestCase
     public function testAutomaticDeploysTakeOnlyTheKnownChoices(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Automatic deploys must be one of');
+        $this->expectExceptionMessage('自动部署必须是以下之一');
         $this->makeSettings()->withAutoDeploy('always');
     }
 
@@ -356,7 +356,7 @@ final class GitStackSettingsTest extends TestCase
         );
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('needs no credential');
+        $this->expectExceptionMessage('不需要凭据');
         $settings->withCredentialId(str_repeat('ab', 16));
     }
 
@@ -384,11 +384,11 @@ final class GitStackSettingsTest extends TestCase
             $ssh->withSshKnownHosts("github.com ssh-ed25519 AAAA\n@cert-authority * ssh-rsa AAAA\n");
             $this->fail('Accepted a line that is not a plain host key');
         } catch (InvalidArgumentException $error) {
-            $this->assertStringContainsString('not a known_hosts line', $error->getMessage());
+            $this->assertStringContainsString('不是合法的 known_hosts 行', $error->getMessage());
         }
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('only for an ssh repository');
+        $this->expectExceptionMessage('仅适用于 SSH 仓库');
         $this->makeSettings()->withSshKnownHosts("github.com ssh-ed25519 AAAA\n");
     }
 
@@ -559,7 +559,7 @@ final class GitStackSettingsTest extends TestCase
         file_put_contents($file, (string) json_encode($data));
 
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('does not know: deployWindow');
+        $this->expectExceptionMessage('不认识的设置项：deployWindow');
         GitStackSettings::load($this->stackDir);
     }
 
@@ -571,7 +571,7 @@ final class GitStackSettingsTest extends TestCase
         file_put_contents($file, str_replace("\n}", ",\n}", (string) file_get_contents($file)));
 
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('is not valid JSON: Syntax error');
+        $this->expectExceptionMessage('不是合法的 JSON：Syntax error');
         GitStackSettings::load($this->stackDir);
     }
 

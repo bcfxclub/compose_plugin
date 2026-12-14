@@ -101,7 +101,7 @@ final class GitStackManagerTest extends TestCase
             $this->manager->add('whoami', $this->upstream, 'main', 'whoami/compose.yml', $this->clonesRoot);
             $this->fail('Added a stack whose compose file is not in the repository');
         } catch (RuntimeException $error) {
-            $this->assertStringContainsString('does not exist on branch main', $error->getMessage());
+            $this->assertStringContainsString('在分支 main 上不存在', $error->getMessage());
         }
         $this->assertSame([], glob($this->clonesRoot . '/*') ?: []);
         $this->assertDirectoryDoesNotExist($this->composeRoot . '/whoami');
@@ -141,7 +141,7 @@ final class GitStackManagerTest extends TestCase
             $manager->add('whoami', $this->upstream, 'main', 'whoami/compose.yaml', $this->clonesRoot);
             $this->fail('The stack was added to a projects folder that is not on a mounted disk.');
         } catch (RuntimeException $error) {
-            $this->assertStringContainsString('not on a mounted disk', $error->getMessage());
+            $this->assertStringContainsString('不在已挂载的磁盘', $error->getMessage());
         }
         $this->assertDirectoryDoesNotExist($composeRoot . '/whoami');
         $this->assertSame([], glob($this->clonesRoot . '/*') ?: []);
@@ -156,8 +156,10 @@ final class GitStackManagerTest extends TestCase
         file_put_contents($stackDir . '/.env', "TZ=Europe/London\n");
         file_put_contents($stackDir . '/compose.override.yaml', "services:\n  whoami:\n    labels:\n      net.unraid.docker.icon: x\n");
         $oldCompose = (string) file_get_contents($stackDir . '/compose.yaml');
+        $oldEpoch = \StackMutationGuard::epoch($stack->projectName);
 
         $backup = $this->manager->convert($stack->projectFolder, $this->upstream, 'main', 'whoami/compose.yaml', $this->clonesRoot);
+        $this->assertNotSame($oldEpoch, \StackMutationGuard::epoch($stack->projectName));
 
         $this->assertSame($oldCompose, file_get_contents($backup . '/compose.yaml'));
         $this->assertFileDoesNotExist($stackDir . '/compose.yaml');
@@ -271,7 +273,7 @@ final class GitStackManagerTest extends TestCase
     {
         $folder = $this->manager->add('whoami', $this->upstream, 'main', 'whoami/compose.yaml', $this->clonesRoot);
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('already a git stack');
+        $this->expectExceptionMessage('已经是 Git 栈');
         $this->manager->convert($folder, $this->upstream, 'main', 'whoami/compose.yaml', $this->clonesRoot);
     }
 
@@ -287,7 +289,7 @@ final class GitStackManagerTest extends TestCase
             $this->manager->convert($stack->projectFolder, $this->upstream, 'main', 'whoami/compose.yaml', $this->clonesRoot);
             $this->fail('Converted while another operation held the lock');
         } catch (RuntimeException $error) {
-            $this->assertStringContainsString('in progress', $error->getMessage());
+            $this->assertStringContainsString('正在进行另一个操作', $error->getMessage());
         } finally {
             flock($lock, LOCK_UN);
             fclose($lock);
@@ -335,7 +337,7 @@ final class GitStackManagerTest extends TestCase
             $this->manager->check($folder);
             $this->fail('Checked while another operation held the lock');
         } catch (RuntimeException $error) {
-            $this->assertStringContainsString('in progress', $error->getMessage());
+            $this->assertStringContainsString('正在进行另一个操作', $error->getMessage());
         } finally {
             flock($lock, LOCK_UN);
             fclose($lock);
@@ -359,7 +361,7 @@ final class GitStackManagerTest extends TestCase
             $this->manager->dryRun($folder, null, []);
             $this->fail('Tried a deploy while another operation held the lock');
         } catch (RuntimeException $error) {
-            $this->assertStringContainsString('in progress', $error->getMessage());
+            $this->assertStringContainsString('正在进行另一个操作', $error->getMessage());
         } finally {
             flock($lock, LOCK_UN);
             fclose($lock);
@@ -376,7 +378,10 @@ final class GitStackManagerTest extends TestCase
             $first = $this->upstreamHead();
             $this->writeAndPush(['whoami/compose.yaml' => "services:\n  whoami:\n    image: traefik/whoami:v2\n"], 'bump');
 
+            $project = \StackInfo::fromProject($this->composeRoot, $folder)->projectName;
+            $before = \StackMutationGuard::epoch($project);
             [$exit, $output] = $this->runCliCapturingOutput(['compose-git', 'deploy', $folder, '--dry-run']);
+            $this->assertNotSame($before, \StackMutationGuard::epoch($project));
 
             $this->assertSame(0, $exit);
             $short = substr($first, 0, 12);
@@ -515,7 +520,7 @@ final class GitStackManagerTest extends TestCase
             $this->manager->findGitCredential('Docker');
             $this->fail('Found a registry credential as a git credential');
         } catch (RuntimeException $error) {
-            $this->assertStringContainsString('Git credentials: Forgejo', $error->getMessage());
+            $this->assertStringContainsString('Git 凭据：Forgejo', $error->getMessage());
         }
     }
 
@@ -531,7 +536,7 @@ final class GitStackManagerTest extends TestCase
                 $this->manager->findGitCredential($nameOrId);
                 $this->fail('Found a deploy key as a git credential');
             } catch (RuntimeException $error) {
-                $this->assertStringContainsString('Git credentials: Forgejo.', $error->getMessage());
+                $this->assertStringContainsString('Git 凭据：Forgejo.', $error->getMessage());
             }
         }
         $this->assertSame($token['id'], $this->manager->findGitCredential('Forgejo'));
@@ -593,7 +598,7 @@ final class GitStackManagerTest extends TestCase
             $this->manager->setCredential($folder, $credential['id']);
             $this->fail('Gave a repository on this server a credential');
         } catch (\InvalidArgumentException $error) {
-            $this->assertStringContainsString('needs no credential', $error->getMessage());
+            $this->assertStringContainsString('无需凭据', $error->getMessage());
         }
 
         $this->manager->setCredential($folder, null);
@@ -653,8 +658,8 @@ final class GitStackManagerTest extends TestCase
                 $this->manager->setCredential('whoami', $credentialId);
                 $this->fail('An ssh stack was given a credential that is not a deploy key of its repository.');
             } catch (\InvalidArgumentException $error) {
-                $this->assertStringContainsString('can only be given a deploy key of the same repository', $error->getMessage());
-                $this->assertStringContainsString('and there is none', $error->getMessage());
+                $this->assertStringContainsString('只能使用同一仓库中其他栈所用的部署密钥', $error->getMessage());
+                $this->assertStringContainsString('但当前没有这样的密钥', $error->getMessage());
             }
         }
         $this->assertSame($ownKey['id'], GitStackSettings::load($this->composeRoot . '/whoami')->credentialId);
@@ -683,7 +688,7 @@ final class GitStackManagerTest extends TestCase
             $this->manager->findCredentialFor('first', 'Forgejo');
             $this->fail('An ssh stack was offered an HTTPS token.');
         } catch (\InvalidArgumentException $error) {
-            $this->assertStringContainsString("'second deploy key', 'deploy key for git@github.com:owner/repo.git'", $error->getMessage());
+            $this->assertStringContainsString("'second deploy key'、'deploy key for git@github.com:owner/repo.git'", $error->getMessage());
         }
     }
 
@@ -723,8 +728,8 @@ final class GitStackManagerTest extends TestCase
             $existing = $this->manager->existingDeployKey('second', GitStackSettings::sshAddress($url));
             $this->assertNotNull($existing);
             $this->assertSame($key['id'], $existing['id']);
-            $this->assertStringContainsString("Using the deploy key of 'first'", $existing['message']);
-            $this->assertStringContainsString('the repository knows it already', $existing['message']);
+            $this->assertStringContainsString("使用 'first' 的部署密钥", $existing['message']);
+            $this->assertStringContainsString('仓库已经认识它了', $existing['message']);
         }
     }
 
@@ -755,7 +760,7 @@ final class GitStackManagerTest extends TestCase
 
         $this->assertNotNull($existing);
         $this->assertSame($key['id'], $existing['id']);
-        $this->assertStringContainsString('made for this repository earlier', $existing['message']);
+        $this->assertStringContainsString('使用之前为该仓库生成的部署密钥', $existing['message']);
         $this->assertNull($this->manager->existingDeployKey('myapp', GitStackSettings::sshAddress('ssh://git@git.example.com:2222/team/other.git')));
     }
 
@@ -768,7 +773,7 @@ final class GitStackManagerTest extends TestCase
         $this->assertNotNull($existing);
         $this->assertSame($key['id'], $existing['id']);
         // The vault does not record that key's repository, so the message says what to do if it is another one.
-        $this->assertStringContainsString("delete 'myapp deploy key' first", $existing['message']);
+        $this->assertStringContainsString("请先删除 'myapp deploy key'", $existing['message']);
         $this->assertNull($this->manager->existingDeployKey('otherapp', GitStackSettings::sshAddress('git@github.com:owner/repo.git')));
     }
 
@@ -805,7 +810,7 @@ final class GitStackManagerTest extends TestCase
         $existing = $this->manager->existingDeployKey('second', GitStackSettings::sshAddress('git@github.com:owner/repo.git'));
 
         $this->assertSame($key['id'], $existing['id'] ?? null);
-        $this->assertStringContainsString("Using the deploy key of 'first'", $existing['message'] ?? '');
+        $this->assertStringContainsString("使用 'first' 的部署密钥", $existing['message'] ?? '');
     }
 
     public function testAStackWhoseGitJsonHasAByteOrderMarkStillSharesItsKey(): void
@@ -820,7 +825,7 @@ final class GitStackManagerTest extends TestCase
         $existing = $this->manager->existingDeployKey('second', GitStackSettings::sshAddress('git@github.com:owner/repo.git'));
 
         $this->assertSame($key['id'], $existing['id'] ?? null);
-        $this->assertStringContainsString("Using the deploy key of 'first'", $existing['message'] ?? '');
+        $this->assertStringContainsString("使用 'first' 的部署密钥", $existing['message'] ?? '');
     }
 
     public function testAKeyUsedByAStackWhoseGitJsonHasAByteOrderMarkIsNotGivenToAnotherRepository(): void
@@ -867,7 +872,10 @@ final class GitStackManagerTest extends TestCase
         file_put_contents($settings->cloneDir . '/whoami/data.db', "keep me\n");
         $this->writeAndPush(['whoami/compose.yaml' => "services: {}\n"], 'newer');
 
+        $project = \StackInfo::fromProject($this->composeRoot, $folder)->projectName;
+        $before = \StackMutationGuard::epoch($project);
         $movedTo = $this->manager->reclone($folder);
+        $this->assertNotSame($before, \StackMutationGuard::epoch($project));
 
         $this->assertNotNull($movedTo);
         $this->assertSame("keep me\n", file_get_contents($movedTo . '/whoami/data.db'));
@@ -1019,8 +1027,8 @@ final class GitStackManagerTest extends TestCase
 
         [$exit, $output] = $this->runCliCapturingOutput(['compose-git', 'check', 'other']);
         $this->assertSame(4, $exit);
-        $this->assertStringContainsString('changes nothing in other/', $output);
-        $this->assertStringContainsString('files outside that folder', $output);
+        $this->assertStringContainsString('未改动 other/ 中的任何内容', $output);
+        $this->assertStringContainsString('该文件夹之外的文件', $output);
         $this->assertSame(3, $this->runCli(['compose-git', 'check', 'whoami']));
         // --all: a stack whose folder changed decides it.
         $this->assertSame(3, $this->runCli(['compose-git', 'check', '--all']));
@@ -1164,6 +1172,34 @@ final class GitStackManagerTest extends TestCase
         $this->assertSame(GitStackSettings::AUTO_DEPLOY_DEPLOY, GitStackSettings::load($stackDir)->autoDeploy);
     }
 
+    public function testCommandLineRecreateOnFolderChangeTurnsTheSettingOffAndOn(): void
+    {
+        $folder = $this->manager->add('whoami', $this->upstream, 'main', 'whoami/compose.yaml', $this->clonesRoot);
+        $stackDir = $this->composeRoot . '/' . $folder;
+        GitStackSettings::load($stackDir)->withAutoDeploy(GitStackSettings::AUTO_DEPLOY_NOTIFY)->save($stackDir);
+        $this->assertTrue(GitStackSettings::load($stackDir)->recreateOnFolderChange);
+
+        $this->assertSame(0, $this->runCli(['compose-git', 'recreate-on-folder-change', $folder, 'off']));
+        $this->assertFalse(GitStackSettings::load($stackDir)->recreateOnFolderChange);
+        $this->assertFalse($this->manager->status($folder)['recreateOnFolderChange']);
+        [, $output] = $this->runCliCapturingOutput(['compose-git', 'status', $folder]);
+        $this->assertStringContainsString('重建:         off', $output);
+        // The stack's other settings are kept.
+        $this->assertSame(GitStackSettings::AUTO_DEPLOY_NOTIFY, GitStackSettings::load($stackDir)->autoDeploy);
+
+        $this->assertSame(0, $this->runCli(['compose-git', 'recreate-on-folder-change', $folder, 'on']));
+        $this->assertTrue(GitStackSettings::load($stackDir)->recreateOnFolderChange);
+        [, $output] = $this->runCliCapturingOutput(['compose-git', 'status', $folder]);
+        $this->assertStringContainsString('重建:         on', $output);
+
+        // Anything but on or off is a usage error, and changes nothing.
+        $this->assertSame(2, $this->runCli(['compose-git', 'recreate-on-folder-change', $folder, 'false']));
+        $this->assertSame(2, $this->runCli(['compose-git', 'recreate-on-folder-change', $folder]));
+        $this->assertTrue(GitStackSettings::load($stackDir)->recreateOnFolderChange);
+        // A folder that is not a git stack is refused.
+        $this->assertSame(1, $this->runCli(['compose-git', 'recreate-on-folder-change', 'no-such-stack', 'off']));
+    }
+
     public function testResumeClearsAFailedDeployAndKeepsTheDeployedCommit(): void
     {
         $folder = $this->manager->add('whoami', $this->upstream, 'main', 'whoami/compose.yaml', $this->clonesRoot);
@@ -1188,13 +1224,13 @@ final class GitStackManagerTest extends TestCase
         [, $output, $said] = $this->runCliCapturingOutput(['compose-git', 'resume', $folder]);
         $output .= $said;
         $this->assertStringContainsString('已清除失败的部署：bbbbbbbbbbbb.', $output);
-        $this->assertStringNotContainsString('resume', $output);
+        $this->assertStringNotContainsString('自动部署已恢复', $output);
 
         GitStackSettings::load($stackDir)->withAutoDeploy(GitStackSettings::AUTO_DEPLOY_NOTIFY)->save($stackDir);
         (new GitStackState(str_repeat('a', 40), str_repeat('b', 40)))->save($stackDir);
         [, $output, $said] = $this->runCliCapturingOutput(['compose-git', 'resume', $folder]);
         $output .= $said;
-        $this->assertStringContainsString("Automatic deploys of '$folder' resume.", $output);
+        $this->assertStringContainsString("'$folder' 的自动部署已恢复。", $output);
     }
 
     public function testCommandLineStatusAsJson(): void
@@ -1248,6 +1284,7 @@ final class GitStackManagerTest extends TestCase
             'reclone' => ['reclone', []],
             'status' => ['status', ['--all', '--json']],
             'auto-deploy' => ['auto-deploy', ['off', 'notify', 'deploy']],
+            'recreate-on-folder-change' => ['recreate-on-folder-change', ['on', 'off']],
             'resume' => ['resume', []],
             'scheduled-check' => ['scheduled-check', []],
         ];

@@ -25,7 +25,7 @@ function targetStackRows(page: Page) {
 }
 
 async function waitForStackListReady(page: Page): Promise<void> {
-  const loadingRow = page.locator('#compose_list').getByText('Loading stacks...', { exact: false });
+  const loadingRow = page.locator('#compose_list').getByText('正在加载栈...', { exact: false });
   if (await loadingRow.count()) {
     await expect(loadingRow).toBeHidden({ timeout: 30_000 });
   }

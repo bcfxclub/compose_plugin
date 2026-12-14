@@ -120,7 +120,7 @@ final class GitStackWebActionsTest extends TestCase
         ]);
 
         $this->assertSame('error', $result['result']);
-        $this->assertStringContainsString('does not exist on branch main', $result['message']);
+        $this->assertStringContainsString('在分支 main 上不存在', $result['message']);
         $this->assertDirectoryDoesNotExist($this->composeRoot . '/whoami');
     }
 
@@ -139,7 +139,7 @@ final class GitStackWebActionsTest extends TestCase
         ]);
 
         $this->assertSame('error', $result['result']);
-        $this->assertStringContainsString('no git credential', $result['message']);
+        $this->assertStringContainsString('不是 git 仓库凭据', $result['message']);
         $this->assertDirectoryDoesNotExist($this->composeRoot . '/whoami');
     }
 
@@ -257,7 +257,7 @@ final class GitStackWebActionsTest extends TestCase
         $result = (new GitStackWebActions($this->composeRoot))->status('plain');
 
         $this->assertSame('error', $result['result']);
-        $this->assertStringContainsString('not a git stack', $result['message']);
+        $this->assertStringContainsString('不是 Git 栈', $result['message']);
     }
 
     public function testGetGitStackStatusAction(): void
@@ -312,7 +312,7 @@ final class GitStackWebActionsTest extends TestCase
         $result = (new GitStackWebActions($this->composeRoot))->check('nothing-here');
 
         $this->assertSame('error', $result['result']);
-        $this->assertStringContainsString('no stack folder', $result['message']);
+        $this->assertStringContainsString('没有名称完全为', $result['message']);
     }
 
     // ----- delete -----
@@ -420,6 +420,32 @@ final class GitStackWebActionsTest extends TestCase
             putenv('COMPOSE_MANAGER_CRON_NOSYNC');
             @unlink($cronFile);
         }
+    }
+
+    public function testSetRecreateOnFolderChangeSavesTheChoice(): void
+    {
+        $folder = $this->addGitStack('whoami');
+        $stackDir = $this->composeRoot . '/' . $folder;
+        $this->assertTrue(GitStackSettings::load($stackDir)->recreateOnFolderChange);
+
+        $result = $this->executeAction('setGitRecreateOnFolderChange', ['script' => $folder, 'recreateOnFolderChange' => 'false']);
+        $this->assertSame('success', $result['result'], $result['message'] ?? '');
+        $this->assertFalse(GitStackSettings::load($stackDir)->recreateOnFolderChange);
+
+        // The Sources tab reads the setting back from the stack's status.
+        $status = $this->executeAction('getGitStackStatus', ['script' => $folder]);
+        $this->assertFalse($status['git']['recreateOnFolderChange']);
+
+        $result = $this->executeAction('setGitRecreateOnFolderChange', ['script' => $folder, 'recreateOnFolderChange' => 'true']);
+        $this->assertSame('success', $result['result'], $result['message'] ?? '');
+        $this->assertTrue(GitStackSettings::load($stackDir)->recreateOnFolderChange);
+
+        // Anything but true or false is refused, and changes nothing.
+        foreach (['', 'off', '0'] as $refusedValue) {
+            $refused = $this->executeAction('setGitRecreateOnFolderChange', ['script' => $folder, 'recreateOnFolderChange' => $refusedValue]);
+            $this->assertSame('error', $refused['result']);
+        }
+        $this->assertTrue(GitStackSettings::load($stackDir)->recreateOnFolderChange);
     }
 
     public function testResumeClearsAFailedDeploy(): void
@@ -550,6 +576,32 @@ final class GitStackWebActionsTest extends TestCase
         );
     }
 
+    public function testTrackedGitDeployUsesManagedTerminalAndKeepsItsOperationReceipt(): void
+    {
+        $folder = $this->addGitStack('whoami');
+        $response = json_decode($this->deploy([
+            'path' => $this->composeRoot . '/' . $folder, 'trackOperation' => '1',
+        ]), true);
+        $this->assertStringStartsWith('/plugins/compose.manager/include/ShowTtyd.php?done=1&socket=compose_action_', $response['url']);
+        parse_str(parse_url($response['url'], PHP_URL_QUERY), $query);
+        $this->assertSame('gitdeploy', $query['command']);
+        $this->assertSame('0', $query['bulk']);
+        $session = \composeUiOperationFile('terminal-session', $query['session']);
+        $operation = \composeUiOperationFile($folder, $response['operations'][$folder]);
+        try {
+            $this->assertSame(['state' => 'queued'], \composeReadTerminalSession($query['session']));
+            $this->assertSame(['state' => 'queued'], json_decode((string) file_get_contents($operation), true));
+            $logs = implode("\n", $GLOBALS['composeLoggerMessages']);
+            $this->assertStringContainsString('compose_terminal_session.sh', $logs);
+            $this->assertStringContainsString('-cgitdeploy', $logs);
+            $this->assertStringContainsString($operation, $logs);
+        } finally {
+            unlink($session . '.log');
+            unlink($session);
+            unlink($operation);
+        }
+    }
+
     public function testTheWebDeployUsesTheRunningProfilesWhenNoneWereChosen(): void
     {
         $folder = $this->addGitStack('whoami');
@@ -599,7 +651,7 @@ final class GitStackWebActionsTest extends TestCase
         $answer = json_decode($this->deploy(['path' => $this->composeRoot . '/plain']), true);
 
         $this->assertSame('git', $answer['error']);
-        $this->assertStringContainsString('not a git stack', $answer['message']);
+        $this->assertStringContainsString('不是 Git 栈', $answer['message']);
     }
 
     public function testDeployAsksForAFullCommitId(): void

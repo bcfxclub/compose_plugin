@@ -130,7 +130,7 @@ final class GitDeployTest extends TestCase
             }, '无法读取克隆的本地改动'],
             'docker cannot be asked' => [static function (self $test): void {
                 $test->docker->fail('ps', 'Cannot connect to the Docker daemon');
-            }, 'Could not ask docker'],
+            }, '无法询问 docker'],
         ];
     }
 
@@ -180,7 +180,7 @@ final class GitDeployTest extends TestCase
             $this->deploy()->prepare('whoami', [], null, false);
             $this->fail('Deployed with a missing external network and the setting off');
         } catch (RuntimeException $error) {
-            $this->assertStringContainsString("network 'zz-proxy' does not exist", $error->getMessage());
+            $this->assertStringContainsString("外部 network 'zz-proxy' 不存在", $error->getMessage());
         }
 
         // With the setting on, compose.sh creates the network before up, so the check lets it through.
@@ -199,7 +199,7 @@ final class GitDeployTest extends TestCase
             $this->deploy()->prepare('whoami', [], null, false);
             $this->fail('Deployed a commit without the compose file');
         } catch (RuntimeException $error) {
-            $this->assertStringContainsString('does not exist at commit', $error->getMessage());
+            $this->assertStringContainsString('处不存在', $error->getMessage());
         }
         $this->assertSame($before, $this->clone->checkedOutCommit());
         $this->assertSame([], array_filter($this->docker->calls(), static fn(string $c): bool => str_contains($c, 'config')));
@@ -314,7 +314,7 @@ final class GitDeployTest extends TestCase
             $this->deploy()->prepare('whoami', [], null, false);
             $this->fail('Checked one compose file and would have deployed another');
         } catch (RuntimeException $error) {
-            $this->assertStringContainsString('name different compose files', $error->getMessage());
+            $this->assertStringContainsString('指向了不同的 compose 文件', $error->getMessage());
         }
     }
 
@@ -511,7 +511,7 @@ final class GitDeployTest extends TestCase
         unlink($this->clone->settings()->composeFileInClone());
 
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('was not found');
+        $this->expectExceptionMessage('找不到 compose 文件');
         $this->deploy()->composeFolder();
     }
 
@@ -530,7 +530,7 @@ final class GitDeployTest extends TestCase
             $this->deploy()->prepare('whoami', [], null, false);
             $this->fail('Used a compose file outside the clone');
         } catch (RuntimeException $error) {
-            $this->assertStringContainsString('leads outside the repository', $error->getMessage());
+            $this->assertStringContainsString('指向仓库之外', $error->getMessage());
         }
         $this->assertSame($before, $this->clone->checkedOutCommit());
     }
@@ -564,7 +564,7 @@ final class GitDeployTest extends TestCase
         $content = (string) file_get_contents($override);
         $this->assertStringNotContainsString('gone', $content);
         $this->assertStringContainsString('whoami', $content);
-        $this->assertContains("Removed 'gone' from the plugin's override: the compose file no longer has that service.", $said);
+        $this->assertContains("已从插件的覆盖文件中移除 'gone'：compose 文件已不再包含该服务。", $said);
     }
 
     public function testDryRunChecksTheNewCommitShowsTheChangeAndPutsThePreviousOneBack(): void
@@ -625,8 +625,8 @@ final class GitDeployTest extends TestCase
             $this->fail('Tried a compose file outside the clone');
         } catch (RuntimeException $error) {
             // The check's own error, not one about putting the commit back.
-            $this->assertStringContainsString('leads outside the repository', $error->getMessage());
-            $this->assertStringNotContainsString('could not be checked out again', $error->getMessage());
+            $this->assertStringContainsString('指向仓库之外', $error->getMessage());
+            $this->assertStringNotContainsString('无法再次检出', $error->getMessage());
         }
         $this->assertSame($before, $this->clone->checkedOutCommit());
     }
@@ -644,7 +644,7 @@ final class GitDeployTest extends TestCase
         $result = $this->deploy()->dryRun('whoami', [], null);
 
         $this->assertCount(1, $result['problems']);
-        $this->assertStringContainsString("network 'zz-proxy' does not exist", $result['problems'][0]);
+        $this->assertStringContainsString("外部 network 'zz-proxy' 不存在", $result['problems'][0]);
         // Up would not run, so whether it would recreate the containers is not worked out.
         $this->assertFalse($result['recreatesEveryContainer']);
         $this->assertNotSame('', $result['configDiff']);
@@ -685,7 +685,7 @@ final class GitDeployTest extends TestCase
             $this->deploy()->dryRun('whoami', [], null);
             $this->fail('Tried a commit over local changes');
         } catch (RuntimeException $error) {
-            $this->assertStringContainsString('local changes to whoami/compose.yaml', $error->getMessage());
+            $this->assertStringContainsString('本地改动：whoami/compose.yaml', $error->getMessage());
         }
         $this->assertSame("hotfix\n", file_get_contents($file));
     }
@@ -726,8 +726,8 @@ final class GitDeployTest extends TestCase
         }
 
         // The checks ran on the pruned override, as a deploy's would, and the dry run put it back.
-        $this->assertContains("Removed 'gone' from the plugin's override: the compose file no longer has that service.", $said);
-        $this->assertContains("Put the plugin's override back as it was before the dry run.", $said);
+        $this->assertContains("已从插件的覆盖文件中移除 'gone'：compose 文件已不再包含该服务。", $said);
+        $this->assertContains("已将插件的覆盖文件还原到试运行之前的状态。", $said);
         $this->assertSame($content, file_get_contents($override));
     }
 
@@ -811,7 +811,7 @@ final class GitDeployTest extends TestCase
             $deploy->dryRun('whoami', [], null);
             $this->fail('Tried a compose file outside the clone');
         } catch (RuntimeException $error) {
-            $this->assertStringContainsString('leads outside the repository', $error->getMessage());
+            $this->assertStringContainsString('指向仓库之外', $error->getMessage());
         }
         $this->assertSame($savedMeanwhile, file_get_contents($override));
     }
@@ -845,7 +845,7 @@ final class GitDeployTest extends TestCase
         }
 
         $this->assertSame($savedMeanwhile, file_get_contents($override));
-        $this->assertContains("The plugin's override was changed during the dry run, so it was left as it is now.", $said);
+        $this->assertContains("插件的覆盖文件在试运行期间被改动，因此保持当前状态。", $said);
     }
 
     public function testDryRunWhileTheArrayIsStoppedTriesNothing(): void

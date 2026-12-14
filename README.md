@@ -129,11 +129,13 @@ https://raw.githubusercontent.com/bcfxclub/compose_plugin/main/compose.manager.p
 
 ### 从官方版切换到汉化版
 
+已归档的 dcflachs 插件与 Plus 共用同一内部插件名与持久化项目结构，不能同时安装。Plus 会按历史项目名规则核对现有的 Docker 容器、卷与网络，而不会重命名这些资源。
+
 1. 打开 **插件** 页面，找到 `Compose Manager Plus`，点击卸载。
 2. 使用上面的安装地址重新安装。
 3. 打开 **设置 → Compose 管理器 Plus**，确认项目目录指向原来的路径（默认 `/boot/config/plugins/compose.manager/projects`），已有栈会原样出现。
 
-> 更稳妥的做法：切换前先对所有栈执行「停止」，并备份一次项目目录。
+> 升级前请备份插件配置与项目元数据。尽可能让已有栈保持运行：其 Docker 标签有助于识别正确的运行时项目。一般无需在迁移前执行 `compose down`。
 
 ## 配置
 
@@ -150,6 +152,10 @@ https://raw.githubusercontent.com/bcfxclub/compose_plugin/main/compose.manager.p
 - **在 Docker 仪表盘磁贴隐藏 Compose 容器** —— 在仪表盘 Docker 磁贴中隐藏由 Compose 管理的容器。
 - **备份设置** —— 备份目标、保留数量与可选的定时备份。
 - **调试日志** —— 将详细的 compose 命令输出记录到系统日志。
+
+运行栈操作前请先检查已有栈的状态。若标识归属不明确，Plus 会阻止变更类操作，并提供明确的项目选择。旧的错误固定标识同样需要确认，不会静默改指另一个项目。Docker 离线或元数据写入失败时，无法通过该选择器绕过。
+
+保留的设置、恢复行为与剩余验证门槛见[旧版迁移详情与发布验证状态](docs/legacy-migration.md)。
 
 ## 使用
 
@@ -281,3 +287,7 @@ https://raw.githubusercontent.com/bcfxclub/compose_plugin/main/compose.manager.p
 
 - 汉化相关问题（翻译错误、漏翻、术语不一致）：请在本仓库提 Issue。
 - 功能性问题：请优先查阅[上游仓库](https://github.com/mstrhakr/compose_plugin/issues)与 [unRAID 论坛帖](https://forums.unraid.net/topic/197334-plugin-compose-manager-plus/)。
+
+## 支持上游开发
+
+如果 Compose Manager Plus 让你的 Unraid 服务器更易管理，可以[通过 GitHub Sponsors 支持上游作者的工作](https://github.com/sponsors/mstrhakr)。赞助完全自愿，有助于持续维护、修复问题与开发。

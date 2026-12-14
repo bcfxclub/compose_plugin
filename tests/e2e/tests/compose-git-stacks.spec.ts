@@ -50,7 +50,7 @@ test.describe('Compose Manager git stacks (GUID stack)', () => {
 
     try {
       // 1. Add Stack, compose source "Git repository".
-      await page.getByRole('button', { name: 'Add New Stack' }).or(page.locator('input[value="Add New Stack"]')).first().click();
+      await page.getByRole('button', { name: '新增栈' }).or(page.locator('input[value="新增栈"]')).first().click();
       await page.fill('#compose-stack-name', stackName);
       await page.check('input[name="compose-stack-compose-source"][value="git"]');
       await expect(page.locator('#compose-stack-env-path')).toBeHidden();
@@ -75,7 +75,7 @@ test.describe('Compose Manager git stacks (GUID stack)', () => {
       // The Sources tab shows the repository in place of the Compose Source choice.
       await page.click('#editor-tab-sources');
       await expect(page.locator('#settings-git-url')).toHaveText(gitRepo);
-      await expect(page.locator('#settings-git-deployed')).toHaveText('Not deployed yet');
+      await expect(page.locator('#settings-git-deployed')).toHaveText('尚未部署');
       await expect(page.locator('#settings-compose-source-field')).toBeHidden();
 
       const settings = await postForm(page, execUrl, { action: 'getStackSettings', script: createdProject });
@@ -90,9 +90,9 @@ test.describe('Compose Manager git stacks (GUID stack)', () => {
       await expect(row.locator('.compose-git-line')).toContainText(`${gitBranch} @ 未部署`);
       await row.locator('[id^="stack-"][data-stackid]').first().click();
       const menu = page.locator('.dropdown-context:visible');
-      await expect(menu.getByText('Check for Changes')).toBeVisible();
-      await expect(menu.getByText('Pull and Redeploy')).toBeVisible();
-      await expect(menu.getByText('Deploy Commit...')).toBeVisible();
+      await expect(menu.getByText('检查变更')).toBeVisible();
+      await expect(menu.getByText('拉取并重新部署')).toBeVisible();
+      await expect(menu.getByText('部署提交...')).toBeVisible();
       await page.keyboard.press('Escape');
 
       // 3. Deploy in the background and wait for it. The menu opens a terminal window

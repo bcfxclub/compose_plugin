@@ -39,6 +39,7 @@ const COMPOSE_GIT_USAGE = <<<'TEXT'
               [--clones-root <folder>] [--credential <name>]
   compose-git credential <stack> <name>|--none
   compose-git auto-deploy <stack> off|notify|deploy
+  compose-git recreate-on-folder-change <stack> on|off
   compose-git resume <stack>
   compose-git deploy-key <stack>
   compose-git trust-host <stack>
@@ -68,6 +69,8 @@ auto-deploy 设置计划检查在新提交改动栈时做什么：不处理（of
 认）、发送通知（notify）、或直接部署（deploy）。某次部署失败后，
 计划检查会暂时放过该栈，直到有一次部署成功；resume 可清除该失败
 状态。
+recreate-on-folder-change 设置当部署改动仓库中该栈的文件夹时，是
+否重建该栈的所有容器（on，默认）。
 scheduled-check 立即执行一次计划检查（只要有栈需要，cron 每 15
 分钟运行一次）。
 
@@ -238,8 +241,8 @@ compose up。以下情况检查会中止部署：compose 文件无效、它使�
 署。
 
 当提交改动了仓库中该栈文件夹内的任何内容时，栈内的所有容器都会被
-重建，以便改动后的配置文件生效。要关闭该行为，请在栈的 git.json
-中设置 "recreateOnFolderChange": false。
+重建，以便改动后的配置文件生效。要关闭该行为，请运行
+'compose-git recreate-on-folder-change <stack> off'。
 
 若该栈上还有其他操作正在运行（例如从 Web 界面点启动），它会等待
 最多 30 秒（COMPOSE_LOCK_TIMEOUT）让其结束，然后失败，并且不做任
@@ -319,6 +322,17 @@ TEXT,
 每个提交只会尝试一次。未在运行的栈（已停止或从未部署）不会被部
 署，直到它再次运行；被回退到较早提交的栈会被推进到最新提交。只要
 有任何栈的设置不是 off，就会添加插件的 cron 条目。
+TEXT,
+        'recreate-on-folder-change' => <<<'TEXT'
+用法：compose-git recreate-on-folder-change <stack> on|off
+
+选择当新提交改动了仓库中该栈文件夹内的任何内容时，部署要做什么：
+  on    重建该栈的所有容器，使容器挂载的已改动配置文件生效（默认）
+  off   交给 docker compose up，它只重建 compose 定义已改动的容器
+off 还会跳过丢弃本地改动（--save-local-changes）后以及分支被重写
+后的重建。仓库其他位置共享文件夹的改动永远不会重建任何容器。该设
+置保存在栈的 git.json 中，名为 "recreateOnFolderChange"。现在不会
+改动任何容器；该设置从下一次部署起生效。
 TEXT,
         'resume' => <<<'TEXT'
 用法：compose-git resume <stack>
@@ -552,7 +566,7 @@ function compose_git_dry_run(GitStackManager $manager, string $folder, array $op
         echo "所有检查均已通过。试运行不会拉取或构建镜像，因此缺失的镜像或标签\n"
             . "只有在实际部署时才会被发现。\n";
         if ($result['recreatesEveryContainer']) {
-            echo "up 会重建该栈的所有容器（参见 'deploy --help' 中的 'recreateOnFolderChange'）。\n";
+            echo "up 会重建该栈的所有容器（参见 'compose-git recreate-on-folder-change --help'）。\n";
         }
     } else {
         echo "部署会中止：\n- " . implode("\n- ", $result['problems']) . "\n";
@@ -615,6 +629,7 @@ function compose_git_print_status(array $status): void
         echo '  凭据:         ' . $status['credential'] . "\n";
     }
     echo '  自动部署:     ' . $status['autoDeploy'] . "\n";
+    echo '  重建:         ' . ($status['recreateOnFolderChange'] ? 'on' : 'off') . "（部署改动该栈的文件夹时，重建所有容器）\n";
     echo '  已部署:       ' . $short($status['deployedCommit']) . "\n";
     if ($status['failedCommit'] !== null) {
         echo '  失败:         ' . $short($status['failedCommit']) . "（请修复后重新部署）\n";
@@ -708,6 +723,14 @@ function compose_git_main(array $argv, string $composeRoot, $errors = null): int
                     fwrite($errors, "设置已保存，但无法更新插件的 cron 文件。\n");
                     return COMPOSE_GIT_EXIT_FAILED;
                 }
+                return COMPOSE_GIT_EXIT_OK;
+
+            case 'recreate-on-folder-change':
+                [$positional] = compose_git_parse($args, [], []);
+                if (count($positional) !== 2 || !in_array($positional[1], ['on', 'off'], true)) {
+                    throw new ComposeGitUsageError('recreate-on-folder-change 需要一个栈，以及 on 或 off 之一。');
+                }
+                $manager->setRecreateOnFolderChange($positional[0], $positional[1] === 'on');
                 return COMPOSE_GIT_EXIT_OK;
 
             case 'resume':

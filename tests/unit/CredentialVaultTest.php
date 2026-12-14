@@ -283,7 +283,7 @@ final class CredentialVaultTest extends TestCase
         ]);
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('is a git repository credential, not a registry login');
+        $this->expectExceptionMessage('是 git 仓库凭据，不能用作注册表登录');
         $vault->materializeDockerConfig($saved['id']);
     }
 
@@ -315,7 +315,7 @@ final class CredentialVaultTest extends TestCase
         ]);
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('is a git repository credential, not a registry login');
+        $this->expectExceptionMessage('是 git 仓库凭据，不能用作注册表登录');
         $vault->materializeDockerConfig($saved['id']);
     }
 

@@ -2,7 +2,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "compose.manager">
 <!ENTITY author "mstrhakr">
-<!ENTITY version     "2026.10.31d">
+<!ENTITY version     "2026.12.04a">
 <!ENTITY launch "Settings/&name;.settings">
 <!ENTITY packageVER "&version;">
 <!ENTITY packageMD5  "36b458298e805dd6b5a0b6f9245f0b60">
@@ -36,15 +36,33 @@
 >
 
 <CHANGES>
-###2026.10.31d
-- 新功能 (i18n): 补完第二批界面与日志文案汉化，扩充翻译记忆库
-- 杂项 (i18n): 添加翻译记忆库工具与 EN-&gt;ZH 对照表 [skip ci]
-- [View all changes](https://github.com/bcfxclub/compose_plugin/compare/v2026.10.31c...v2026.10.31d)
+###2026.12.04a
+- 汉化跟进上游 v2026.12.04（上游 v2026.11.16、v2026.12.02、v2026.12.04 三版合并）：元数据缓存损坏自动重置、本地图标预览、更新检查跳过 pull_policy: never/build 的服务、linuxserver 镜像更新检查、终端会话、项目标识核查、共享源文件编辑等新功能文案全译，翻译记忆库扩充至 1780 条
+- 修复 (i18n): 栈运行状态改读 data-status 原始值适配上游新版，更新徽章文案随上游抽取同步汉化
+- [View all changes](https://github.com/bcfxclub/compose_plugin/compare/v2026.10.31d...v2026.12.04a)
 </CHANGES>
 
 <!-- The 'pre-install' script. -->
 <FILE Run="/bin/bash">
 <INLINE>
+if [ ! -f &emhttpLOC;/include/ProjectIdentity.php ] &amp;&amp; php -r '
+libxml_use_internal_errors(true);
+foreach (array_slice($argv, 1, 2) as $manifest) {
+    if (!is_file($manifest)) continue;
+    $plugin = simplexml_load_file($manifest, SimpleXMLElement::class, LIBXML_NONET);
+    if ($plugin === false) exit(1);
+    exit((string) $plugin["name"] === "compose.manager" &amp;&amp; (string) $plugin["author"] === "dcflachs" ? 0 : 1);
+}
+exit(is_file($argv[3]) ? 0 : 1);
+' /boot/config/plugins/compose.manager.plg /boot/config/plugins-removed/compose.manager.plg &emhttpLOC;/php/util.php; then
+    mkdir -p &pluginLOC; || exit 1
+    origin_tmp=$(mktemp &pluginLOC;/.legacy-origin.XXXXXX) || exit 1
+    if ! printf '%s\n' 'dcflachs' &gt; "$origin_tmp" || ! mv -f "$origin_tmp" &pluginLOC;/legacy-origin; then
+        rm -f "$origin_tmp"
+        exit 1
+    fi
+fi
+
 # Remove all but current package file and ace zip from plugin root
 rm -f $(ls &pluginLOC;/&name;*.txz 2>/dev/null|grep -v '&packageVER;')
 rm -f $(ls &pluginLOC;/ace-v*.zip 2>/dev/null|grep -v '&aceZIP;')

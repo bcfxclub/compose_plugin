@@ -120,7 +120,7 @@ final class GitPathGuardTest extends TestCase
             GitPathGuard::assertSafeToWrite($this->mnt . '/cache/appdata/ram/git');
             $this->fail('A folder on a tmpfs inside a pool was accepted for writing.');
         } catch (RuntimeException $error) {
-            $this->assertStringContainsString('not on a mounted disk', $error->getMessage());
+            $this->assertStringContainsString('不在已挂载的磁盘', $error->getMessage());
         }
         $this->expectException(InvalidArgumentException::class);
         GitPathGuard::assertValidClonesRoot($this->mnt . '/cache/appdata/ram/git');
@@ -211,7 +211,7 @@ final class GitPathGuardTest extends TestCase
     {
         // A typo in the share name would otherwise create a new user share.
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('does not exist');
+        $this->expectExceptionMessage('不存在');
         GitPathGuard::assertValidClonesRoot($this->mnt . '/user/apdata/git');
     }
 
@@ -231,6 +231,22 @@ final class GitPathGuardTest extends TestCase
 
         GitPathGuard::assertValidClonesRoot($this->mnt . '/user/media/compose.manager/git');
         GitPathGuard::createDirectory($this->mnt . '/user/media/compose.manager/git');
+
+        $this->assertDirectoryExists($this->mnt . '/cache/media/compose.manager/git');
+    }
+
+    public function testExclusiveShareWithRelativeOrTrailingSlashTargetIsAccepted(): void
+    {
+        mkdir($this->mnt . '/cache/media', 0755, true);
+        $this->setMounts(['user', 'disk1', 'cache']);
+
+        foreach (['../cache/media', '../cache/media/', $this->mnt . '/cache/media/'] as $target) {
+            @unlink($this->mnt . '/user/media');
+            symlink($target, $this->mnt . '/user/media');
+
+            GitPathGuard::assertValidClonesRoot($this->mnt . '/user/media/compose.manager/git');
+            GitPathGuard::createDirectory($this->mnt . '/user/media/compose.manager/git');
+        }
 
         $this->assertDirectoryExists($this->mnt . '/cache/media/compose.manager/git');
     }
@@ -266,7 +282,7 @@ final class GitPathGuardTest extends TestCase
         $this->setMounts(['user', 'cache']);
         mkdir($this->mnt . '/cache');
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('does not exist');
+        $this->expectExceptionMessage('不存在');
         GitPathGuard::assertValidClonesRoot($this->mnt . '/cache/apdata/git');
     }
 
@@ -314,7 +330,7 @@ final class GitPathGuardTest extends TestCase
     {
         symlink($this->outside, $this->mnt . '/user/appdata/escape');
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('leads outside');
+        $this->expectExceptionMessage('之外');
         GitPathGuard::assertValidClonesRoot($this->mnt . '/user/appdata/escape/git');
     }
 
@@ -375,7 +391,7 @@ final class GitPathGuardTest extends TestCase
     {
         file_put_contents($this->mnt . '/user/appdata/compose.manager', 'not a folder');
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('not a folder');
+        $this->expectExceptionMessage('不是文件夹');
         GitPathGuard::createDirectory($this->mnt . '/user/appdata/compose.manager/git');
     }
 
