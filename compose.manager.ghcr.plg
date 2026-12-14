@@ -5,8 +5,8 @@
 <!ENTITY version     "2026.12.04a">
 <!ENTITY launch "Settings/&name;.settings">
 <!ENTITY packageVER "&version;">
-<!ENTITY packageMD5  "36b458298e805dd6b5a0b6f9245f0b60">
-<!ENTITY pkgBUILD    "1046">
+<!ENTITY packageMD5  "66c6edbd2980293112be7a58c8730c4f">
+<!ENTITY pkgBUILD    "2058">
 <!ENTITY packageName "&name;-&packageVER;-noarch-&pkgBUILD;">
 <!ENTITY packagefile "&packageName;.txz">
 <!ENTITY github "bcfxclub/compose_plugin">
