@@ -2,11 +2,11 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "compose.manager">
 <!ENTITY author "mstrhakr">
-<!ENTITY version     "2026.12.04a">
+<!ENTITY version     "2026.12.04b">
 <!ENTITY launch "Settings/&name;.settings">
 <!ENTITY packageVER "&version;">
-<!ENTITY packageMD5  "66c6edbd2980293112be7a58c8730c4f">
-<!ENTITY pkgBUILD    "2058">
+<!ENTITY packageMD5  "fdc9d3941db00dde4227ac759bb139d2">
+<!ENTITY pkgBUILD    "2119">
 <!ENTITY packageName "&name;-&packageVER;-noarch-&pkgBUILD;">
 <!ENTITY packagefile "&packageName;.txz">
 <!ENTITY github "bcfxclub/compose_plugin">
